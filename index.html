@@ -151,7 +151,7 @@ body.onbook #world{transform:translateX(-100%)}body.onbook #book{transform:none}
 #bHead h1{flex:1;margin:0 0 0 -8px;text-align:center;font:600 clamp(24px,5.5vw,44px)/1.05 Cinzel,Georgia,serif;letter-spacing:.06em;color:#3b2611;padding-right:clamp(0px,10vw,140px)}
 #handGo,#handBack{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:italic 15px/1.1 "IM Fell English",Georgia,serif;color:#f4e6c2;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8);-webkit-tap-highlight-color:transparent}
 #handGo{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));z-index:5;transition:opacity .35s}
-#handGo svg,#handBack svg{width:clamp(76px,16vw,104px);height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));transition:transform .2s}
+#handGo svg,#handBack svg{width:clamp(104px,24vw,146px);height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));transition:transform .2s}
 #handGo:hover svg{transform:translateX(4px)}#handBack:hover svg{transform:scaleX(-1) translateX(4px)}
 #handBack{color:#3b2611;text-shadow:none;flex:none}#handBack svg{transform:scaleX(-1);filter:drop-shadow(0 3px 3px rgba(60,30,10,.35))}
 #handGo:focus-visible,#handBack:focus-visible{outline:2px solid #f3d27a;outline-offset:4px;border-radius:8px}
@@ -200,6 +200,19 @@ body.onbook #world{transform:translateX(-100%)}body.onbook #book{transform:none}
 @media(max-width:760px){#bGrid{grid-template-columns:minmax(0,1fr)}#bNav{border-right:0;padding-right:0}#bDetailWrap{display:none}
  #book.showd #bNav{display:none}#book.showd #bDetailWrap{display:block}#bListBack{display:inline-block;margin-bottom:8px}#bHead h1{padding-right:0;font-size:clamp(22px,6.5vw,30px)}#bWrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}}
 @media(prefers-reduced-motion:reduce){#world,#book{transition:none}}
+
+#bLead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:6px 12px;margin:6px auto 0;padding:8px 22px;max-width:min(720px,100%);border-top:1.5px solid rgba(90,58,26,.45);border-bottom:1.5px solid rgba(90,58,26,.45);text-align:center;font:italic 16px "IM Fell English",Georgia,serif;color:#5a3a1a}
+#bLead .lk{font:600 13px Cinzel,Georgia,serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#8b2a1d}
+#bLead b{font:600 clamp(17px,3vw,22px) Cinzel,Georgia,serif;color:#3b2611}#bLead i{font-weight:400}
+.vt{flex:none;display:flex;align-items:center;gap:2px;padding-right:4px}.vt i{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9503c,#8b2a1d 60%,#4a0c06);box-shadow:0 1px 1px rgba(0,0,0,.35)}.vt i+i{margin-left:-5px}.vt b{font:600 13px Cinzel,Georgia,serif;color:#6e1f14;margin-left:4px}
+.vote{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:16px 0 4px}.vote span{font:italic 15px "IM Fell English",Georgia,serif;color:#6a4a26}
+.bbtn.voted{background:linear-gradient(#c94a37,#8b2a1d);color:#fbe9d0;border-color:#4a0c06}
+.cnote{margin:0 0 8px;font:italic 14px "IM Fell English",Georgia,serif;color:#6a4a26}
+.cost{border-collapse:collapse;width:100%;max-width:560px;font:16px/1.35 "IM Fell English",Georgia,serif}
+.cost td{padding:5px 0;border-bottom:1px dotted rgba(90,58,26,.45);vertical-align:top}.cost td:last-child{text-align:right;white-space:nowrap;padding-left:14px;font-variant-numeric:tabular-nums}
+.cost .tot td{border-bottom:1.5px solid #5a3a1a;border-top:1.5px solid #5a3a1a;font:600 15px Cinzel,Georgia,serif;color:#3b2611;padding:7px 0}
+.cost .fl td{color:#6a4a26;font-style:italic;border-bottom:0}
+a.bbtn{text-decoration:none}
 /* crew chat, bottom-left */
 #chat{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:7;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:calc(100vw - 90px);transition:transform .35s ease;user-select:text;-webkit-user-select:text;touch-action:auto}
 #chat.lift{transform:translateY(calc(-1 * var(--lift,0px)))}
@@ -258,7 +271,7 @@ body.onbook #world{transform:translateX(-100%)}body.onbook #book{transform:none}
 <div id="pickBar" hidden><span id="pickText"></span><button id="pickX" aria-label="Cancel">&times;</button></div>
 <section id="book" aria-label="The book of journeys" aria-hidden="true"><svg id="bBg" aria-hidden="true"></svg>
 <div id="bWrap"><header id="bHead"><button id="handBack" aria-label="Back to the globe"></button><h1>The Book of Journeys</h1></header>
-<div id="bGrid"><nav id="bNav" aria-label="Trips"><ul id="bList"></ul><button id="bAdd" class="bbtn add"><span>+</span> Add a new trip</button></nav>
+<div id="bLead" aria-live="polite"></div><div id="bGrid"><nav id="bNav" aria-label="Trips"><ul id="bList"></ul><button id="bAdd" class="bbtn add"><span>+</span> Add a new trip</button></nav>
 <article id="bDetailWrap"><button id="bListBack" class="blink">&lsaquo; All trips</button><div id="bDetail"></div></article></div>
 <input id="bName" hidden maxlength="30" placeholder="Your name" aria-label="Your name"><p id="bMsg" role="status"></p></div>
 <input type="file" id="bFile" accept="image/*" multiple hidden></section>
@@ -2057,44 +2070,63 @@ C.send.innerHTML=NE.send.innerHTML.replace(/nqg/g,'cqg');
 render();
 })();
 
-// an engraved pointing hand (manicule), drawn for the page: cuff, back of the hand, pointing finger, curled fingers, hatching
-function handSVG(u){return`<svg viewBox="0 0 150 74" aria-hidden="true"><defs>
- <clipPath id="${u}h"><path d="M34 19C46 14 60 11 72 13C80 14 88 16 98 18L132 19.5C140 20 145 24 144 29C143 34 137 35.5 130 35.5L96 36C99 39 99 44 95 46.5C99 49 99 55 94 57C97 60 95 66 89 67C80 68 66 68 56 66C47 64 40 62 34 58Z"/></clipPath>
- <clipPath id="${u}c"><path d="M8 12C14 10 28 10 34 12C36 27 36 47 34 61C27 63 14 63 8 61C6 46 6 27 8 12Z"/></clipPath></defs>
- <g fill="none" stroke="#2b2116" stroke-linecap="round" stroke-linejoin="round">
- <path d="M34 19C46 14 60 11 72 13C80 14 88 16 98 18L132 19.5C140 20 145 24 144 29C143 34 137 35.5 130 35.5L96 36C99 39 99 44 95 46.5C99 49 99 55 94 57C97 60 95 66 89 67C80 68 66 68 56 66C47 64 40 62 34 58Z" fill="#f4ead2" stroke-width="2.6"/>
- <g clip-path="url(#${u}h)" stroke-width=".9" opacity=".75">${Array.from({length:22},(_,k)=>`<path d="M${36+k*5} 70L${50+k*5} 46"/>`).join('')}${Array.from({length:16},(_,k)=>`<path d="M${98+k*3} 36L${103+k*3} 29"/>`).join('')}</g>
- <rect x="30" y="8" width="120" height="16" fill="#f4ead2" stroke="none" clip-path="url(#${u}h)" opacity=".0"/>
- <path d="M60 22C68 18 80 18 88 24C92 27 91 32 86 33C80 34 72 31 64 31" fill="#f4ead2" stroke-width="2.2"/>
- <path d="M66 24C72 22 80 23 84 26" stroke-width=".8" opacity=".7"/>
- <path d="M96 36C88 37 80 37 74 35" stroke-width="2"/>
- <path d="M95 46.5C88 47.5 80 47 74 45.5M94 57C86 58 78 57.5 72 56" stroke-width="2"/>
- <path d="M76 38C79 40 79 43 76 45M76 48.5C79 50.5 79 53.5 76 55.5M74 59C77 61 77 64 74 66" stroke-width=".9" opacity=".7"/>
- <path d="M110 22.5C114 24 114 31 110 33M124 21.5C127 23 127 31 124 33.5" stroke-width=".9" opacity=".6"/>
- <path d="M136 23.5C139 25 139 31 136 33" stroke-width="1.1"/>
- <path d="M8 12C14 10 28 10 34 12C36 27 36 47 34 61C27 63 14 63 8 61C6 46 6 27 8 12Z" fill="#efe3c4" stroke-width="2.6"/>
- <g clip-path="url(#${u}c)" stroke-width=".9" opacity=".8">${Array.from({length:12},(_,k)=>`<path d="M${9+k*2.3} 12V62"/>`).join('')}</g>
- <path d="M28 12.5C30 27 30 47 28 61.5" stroke-width="1.6"/>
+// an engraved pointing hand (manicule) in the parchment beige of the HUD: ruffled cuff, sleeve, knuckles, nail, hatching
+function handSVG(u){const ink='#3a2614';
+ const hand='M26 36C40 28 62 23 78 23.5C86 23.8 92 25 98 27.2C116 28.2 146 29.6 168 30.6C178 31 186 33.6 187.5 38.6C188.6 43 184.6 46.6 177 46.8C156 47.2 128 47.3 108 47.6C112.5 49 115.6 52 114.6 55.6C116.8 57.6 117.3 61.6 114.4 64.2C116.4 66.6 116.4 71 112.6 73.4C114 76.4 112.4 80.6 107 82.2C97 85.2 80 86.6 66 84.6C52 83 40 80 26 76Z';
+ const thumb='M66 41.5C80 38.8 96 40.2 107 44.6C113 47 114.6 52.6 110.4 55.4C106 58.2 96 57.2 86 55.6C78 54.4 70 53.6 64 53.2';
+ const hatch=(x0,x1,y0,y1,step,ang)=>{let d='';for(let x=x0;x<x1;x+=step)d+=`M${x} ${y1}l${ang} ${y0-y1}`;return d};
+ return`<svg viewBox="0 0 200 100" aria-hidden="true"><defs>
+ <linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ead0"/><stop offset=".55" stop-color="#e8d5ab"/><stop offset="1" stop-color="#c9a873"/></linearGradient>
+ <linearGradient id="${u}c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8925c"/><stop offset=".5" stop-color="#e4d3ad"/><stop offset="1" stop-color="#cdb084"/></linearGradient>
+ <clipPath id="${u}h"><path d="${hand}"/></clipPath></defs>
+ <g stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">
+ <path d="${hand}" fill="url(#${u}s)" stroke-width="2.4"/>
+ <g clip-path="url(#${u}h)" fill="none" stroke-width=".75">
+  <path d="${hatch(40,118,60,90,3.2,9)}" opacity=".55"/><path d="${hatch(100,186,40,48,2.6,4)}" opacity=".45"/>
+  <path d="M44 40C54 36 64 34 76 33.5M48 46C58 42 66 41 74 40.5" opacity=".45"/>
+  <path d="M84 27C86 30 86 33 84 35" opacity=".6"/>
+ </g>
+ <path d="M2 20C10 18 24 18 32 20C35 38 35 66 32 82C24 84 10 84 2 82Z" fill="url(#${u}c)" stroke-width="2.2"/>
+ <path d="${hatch(4,31,22,80,2.6,0)}" fill="none" stroke-width=".7" opacity=".55"/>
+ <path d="M32 20C29 24 35 27 32 31C29 35 35 38 32 42C29 46 35 49 32 53C29 57 35 60 32 64C29 68 35 71 32 75C30 78 34 80 32 82" fill="#f3e6c6" stroke-width="1.6"/>
+ <path d="M30 22C27 27 33 30 30 34M30 45C27 49 33 52 30 56M30 67C27 71 33 74 30 78" fill="none" stroke-width=".7" opacity=".6"/>
+ <path d="${thumb}" fill="#f1e3c0" stroke-width="2"/>
+ <path d="M74 45C86 43.6 98 45 106 48.4" fill="none" stroke-width=".8" opacity=".55"/>
+ <path d="M101 50.5C104 51.6 106.6 53.4 107 55" fill="none" stroke-width=".9" opacity=".6"/>
+ <path d="M108 47.6C102 47.8 98 48.6 94 50M114.6 55.6C108 56.6 101 57.2 95 57.4M114.4 64.2C107 65 100 65.4 94 65.2M112.6 73.4C106 74.6 99 75 93 74.6" fill="none" stroke-width="1.7"/>
+ <path d="M109 58.5C111 60 111 62.4 109 63.6M108 67.6C110 69.2 110 71.4 108 72.6M105 76.6C107 78.2 106.6 80.4 104.4 81.2" fill="none" stroke-width=".9" opacity=".7"/>
+ <path d="M168.6 31.4C174.6 31 180.6 32.4 184 35.4C181 37.8 175 38.6 169 38" fill="#fbf3de" stroke-width="1.2"/>
+ <path d="M127 29.6C129.6 33 129.6 42 127 46.8M131 29.8C133 33.6 133 42.4 131 46.6M154 30.6C156.4 34 156.4 42.6 154 46.8" fill="none" stroke-width=".85" opacity=".65"/>
+ <path d="M98 27.2C101 30 101.6 33.6 99.6 36.6" fill="none" stroke-width="1" opacity=".7"/>
  </g></svg>`}
-
 {const w=document.createElement('div');w.id='world';const keep=new Set(['book','chat','lightbox','pickBar']);[...document.body.children].filter(e=>e.tagName!=='SCRIPT'&&!keep.has(e.id)).forEach(e=>w.appendChild(e));document.body.insertBefore(w,document.body.firstChild)}
 // ---- the Book of Journeys: a second page, panned in from the right ----
 (()=>{const $=id=>document.getElementById(id);
 const INFO=[
- {place:'Khumbu, Nepal',desc:'A high loop through the Khumbu crossing three passes over 5,300 m: Kongma La, Cho La and Renjo La. Everest Base Camp, Kala Patthar and the turquoise Gokyo lakes along the way, sleeping in teahouses. Usually about 18 to 21 days.'},
- {place:'Ha Giang, Vietnam',desc:'A motorbike loop through Vietnam\'s far north: limestone karst, rice terraces, hill-tribe markets and the Ma Pi Leng Pass high above the Nho Que River. Usually three to four days out of Ha Giang city.'},
- {place:'Fiordland, New Zealand',desc:'Backpacking New Zealand\'s wild southwest, where waterfalls pour off sheer granite into the fiords. Multi-day tracks like the Milford, Routeburn and Kepler, with huts along the way.'},
- {place:'Mongolia',desc:'Days in the saddle across open steppe, sleeping in gers with nomad families. Endless sky, wild horses and almost no fences.'},
- {place:'Kyrgyzstan',desc:'Horse trekking in the Tian Shan: high summer pastures, yurt camps and alpine lakes like Song-Kul.'}];
+ {place:'Khumbu, Nepal',desc:'A high loop through the Khumbu crossing three passes over 5,300 m: Kongma La, Cho La and Renjo La. Everest Base Camp, Kala Patthar and the turquoise Gokyo lakes along the way, sleeping in teahouses. Usually about 18 to 21 days.',
+  days:'18–21 days',cost:[['Permits (national park, Khumbu fee, TIMS)','$60'],['Lukla flights, round trip','$360–440'],['Guide, about $30 a day, split three ways','$180–230'],['Porter (optional), split','$150–200'],['Teahouse beds and meals, ~$30–45 a day','$550–850'],['Gear rental in Kathmandu','$80–200'],['Kathmandu nights and food','$80–150'],['Travel insurance with high-altitude rescue','$100–200']],total:'$1,550–2,350',fly:['KTM','Kathmandu','$600–900']},
+ {place:'Ha Giang, Vietnam',desc:'A motorbike loop through Vietnam\'s far north: limestone karst, rice terraces, hill-tribe markets and the Ma Pi Leng Pass high above the Nho Que River. Usually three to four days out of Ha Giang city.',
+  days:'4–6 days',cost:[['Easy-rider tour, 3–4 days (driver, bike, fuel)','$160–260'],['Or ride yourselves: bike rental, ~$10–20 a day','$40–80'],['Homestays, ~$10–17 a night','$40–70'],['Food and drinks, ~$10–15 a day','$40–60'],['Sleeper bus Hanoi ↔ Ha Giang','$20–30'],['Vietnam e-visa','$25']],total:'$300–450',fly:['HAN','Hanoi','$550–850']},
+ {place:'Fiordland, New Zealand',desc:'Backpacking New Zealand\'s wild southwest, where waterfalls pour off sheer granite into the fiords. Multi-day tracks like the Milford, Routeburn and Kepler, with huts along the way.',
+  days:'about 2 weeks',cost:[['Milford Track huts, 3 nights (NZ$152 a night)','$270'],['Boats and buses to the trailheads','$120–180'],['Trail food','$60–100'],['Gear rental (pack, sleeping bag)','$60–120'],['Hostels in Queenstown and Te Anau, ~10 nights','$350–600'],['Food in town','$250–400'],['Shared campervan or rental car','$250–450'],['NZeTA and visitor levy','$75']],total:'$1,450–2,200',fly:['ZQN','Queenstown','$1,500–2,300']},
+ {place:'Mongolia',desc:'Days in the saddle across open steppe, sleeping in gers with nomad families. Endless sky, wild horses and almost no fences.',
+  days:'10–12 days',cost:[['Horse trek with guide, horses, gers and meals (~$150–250 a day)','$1,400–2,700'],['Ulaanbaatar nights','$80–150'],['Tips for guides and horsemen','$60–120'],['Travel insurance','$60–120']],total:'$1,600–3,100',fly:['UBN','Ulaanbaatar','$800–1,300']},
+ {place:'Kyrgyzstan',desc:'Horse trekking in the Tian Shan: high summer pastures, yurt camps and alpine lakes like Song-Kul.',
+  days:'7–10 days',cost:[['Song-Kul horse trek, 3 days (horse, horseman, yurts, meals)','$300–350'],['Longer trek or English-speaking guide','$200–500'],['Guesthouses in Bishkek and Kochkor','$80–150'],['Minibuses and shared taxis','$30–60'],['Food','$80–150'],['Travel insurance','$40–80']],total:'$730–1,300',fly:['FRU','Bishkek','$400–700']}];
 const B={page:$('book'),world:$('world'),open:$('handGo'),back:$('handBack'),list:$('bList'),detail:$('bDetail'),add:$('bAdd'),msg:$('bMsg'),file:$('bFile'),pick:$('pickBar'),pickT:$('pickText'),pickX:$('pickX'),lb:$('lightbox'),lbImg:$('lbImg'),bg:$('bBg')};
-let X={},INFOX={},PH=[],sel='t0',subs=false,mode='view',onBook=false;
+let X={},INFOX={},PH=[],V={},sel='t0',subs=false,mode='view',onBook=false;
 const clean=t=>t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim();
 const say=t=>{B.msg.textContent=t||''};
 function trips(){const T=(window.TRIPS_||[]).map((t,i)=>({key:'t'+i,i,title:clean(t.t),place:INFO[i].place,desc:(INFOX['t'+i]&&INFOX['t'+i].desc)||INFO[i].desc,la:t.la,lo:t.lo}));
   const extra=Object.entries(X).map(([id,v])=>({key:'x'+id,id,title:v.title,place:v.place,desc:v.desc,la:v.la,lo:v.lo,by:v.by,at:v.at})).sort((a,b)=>a.at-b.at);return T.concat(extra)}
 const isDone=k=>!!(NT.done[k]&&NT.done[k].done);
+const tally=()=>{const c={};for(const v of Object.values(V))c[v.trip]=(c[v.trip]||[]).concat(v.by);return c};
+const seals=n=>n?`<span class="vt" title="${n} vote${n>1?'s':''}">${'<i></i>'.repeat(Math.min(n,6))}<b>${n}</b></span>`:'';
 const box=on=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 7.5c9-1.4 19-1.1 28-.3.9 8.6.7 17.4.2 26.1-9 .9-18.2.8-27.4.2-1-8.6-1.1-17.4-.8-26Z" fill="#f6ecd2" stroke="#3b2611" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 10.5c7-.9 15-.7 22-.2" stroke="#3b2611" stroke-width=".7" opacity=".4" fill="none"/>${on?'<path d="M9.5 21c3 2.4 5.2 5.1 7 8.6C20.5 20 26.5 11.6 36 3.5" fill="none" stroke="#8b2a1d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg>`;
-function renderList(){const L=trips();B.list.innerHTML=L.map(t=>`<li class="${t.key===sel&&mode!=='add'?'sel':''} ${isDone(t.key)?'done':''}"><button class="bck" data-k="${nEsc(t.key)}" aria-pressed="${isDone(t.key)}" aria-label="Mark ${nEsc(t.title)} done">${box(isDone(t.key))}</button><button class="bti" data-k="${nEsc(t.key)}"><span class="bt">${nEsc(t.title)}</span><span class="bp">${nEsc(t.place||'')}</span></button></li>`).join('')}
+function renderList(){const L=trips();B.list.innerHTML=L.map(t=>`<li class="${t.key===sel&&mode!=='add'?'sel':''} ${isDone(t.key)?'done':''}"><button class="bck" data-k="${nEsc(t.key)}" aria-pressed="${isDone(t.key)}" aria-label="Mark ${nEsc(t.title)} done">${box(isDone(t.key))}</button><button class="bti" data-k="${nEsc(t.key)}"><span class="bt">${nEsc(t.title)}</span><span class="bp">${nEsc(t.place||'')}</span></button>${seals((tally()[t.key]||[]).length)}</li>`).join('');renderLead()}
+async function renderLead(){const c=tally(),L=trips(),ranked=L.map(t=>[t,(c[t.key]||[]).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);const el=document.getElementById('bLead');
+  if(!ranked.length){el.innerHTML='<span>No votes yet for the next journey. Open a trip and cast yours.</span>';return}
+  const top=ranked[0][1],lead=ranked.filter(x=>x[1]===top);el.innerHTML=`<span class="lk">Next journey</span><b>${lead.map(x=>nEsc(x[0].title)).join(' <i>or</i> ')}</b><span>${top} vote${top>1?'s':''}${lead.length>1?' each, a tie':''}</span>`}
 const okImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
 async function renderDetail(){if(mode==='add'){B.detail.innerHTML=`<h2>A new journey</h2><p class="bsub">Anyone in the crew can add one.</p>
    <form id="bNew" autocomplete="off"><label>Name of the trip<input id="nTitle" maxlength="80" required placeholder="e.g. Trek the Annapurna Circuit"></label>
@@ -2106,11 +2138,12 @@ async function renderDetail(){if(mode==='add'){B.detail.innerHTML=`<h2>A new jou
      try{const r=await NT.db.collection('xtrips').add(v);sel='x'+r.id;X[r.id]=Object.assign({},v);mode='view';renderAll();say('Added. Place its banner on the globe when you like.')}catch(err){say(err&&err.code==='not_granted'?'Ask Matan for edit access to add trips.':'That trip did not save. Try again.')}};
    setTimeout(()=>$('nTitle').focus(),50);return}
  const t=trips().find(x=>x.key===sel)||trips()[0];if(!t){B.detail.innerHTML='';return}sel=t.key;
- const ph=PH.filter(p=>p.trip===t.key).sort((a,b)=>a.at-b.at);await resolveNames(ph.map(p=>p.by).concat(t.by?[t.by]:[]));
+ const ph=PH.filter(p=>p.trip===t.key).sort((a,b)=>a.at-b.at);await resolveNames(ph.map(p=>p.by).concat(t.by?[t.by]:[]).concat(Object.values(V).map(v=>v.by)));
  const nm=id=>NT.names[id]||'Someone';
  B.detail.innerHTML=`<div class="dh"><button class="bck big" data-k="${nEsc(t.key)}" aria-pressed="${isDone(t.key)}" aria-label="Mark done">${box(isDone(t.key))}</button><div><h2>${nEsc(t.title)}</h2><p class="bsub">${nEsc(t.place||'')}${isDone(t.key)?' · <em>done!</em>':''}</p></div></div>
   <div class="orn" aria-hidden="true">❦</div>
   <div id="bDesc"><p dir="auto">${nEsc(t.desc||'No description yet.')}</p><button class="blink" id="bEdit">Edit description</button></div>
+  ${voteBlock(t)}${costBlock(t)}
   <div class="brow">${t.la!=null?`<button class="bbtn" id="bFly">Show on the globe</button>`:''}${t.key[0]==='x'?`<button class="bbtn ghost" id="bPlace">${t.la!=null?'Move its banner':'Place its banner on the globe'}</button>`:''}</div>
   <h3>Pictures</h3><div class="pg">${ph.map(p=>okImg(p.img)?`<figure><button class="pv" data-id="${nEsc(p.id)}"><img src="${p.img}" alt="Picture added by ${nEsc(nm(p.by))}" loading="lazy"></button><figcaption>${nEsc(nm(p.by))}${p.by===NT.me?` <button class="pdel" data-id="${nEsc(p.id)}" aria-label="Delete your picture">×</button>`:''}</figcaption></figure>`:'').join('')}
   <button class="padd" id="bPhoto"><span>+</span>Add pictures</button></div>
@@ -2119,7 +2152,18 @@ async function renderDetail(){if(mode==='add'){B.detail.innerHTML=`<h2>A new jou
    $('bSaveD').onclick=async()=>{if(!ready())return;const d=$('bDescT').value.trim().slice(0,1200);try{if(t.key[0]==='x'){const v=Object.assign({},X[t.id],{desc:d,by:X[t.id].by,at:X[t.id].at});await NT.db.doc('xtrips/'+t.id).set(v)}else await NT.db.doc('tripinfo/'+t.key).set({desc:d,by:NT.me,at:Date.now()});say('')}catch(err){say('That did not save. Try again.')}}};
  if($('bFly'))$('bFly').onclick=()=>{go(false);setTimeout(()=>{if(t.i!=null){const b=document.querySelector('#scrList button[data-i="'+t.i+'"]');if(b)b.click()}else window.GLOBE&&GLOBE.flyTo(t.la,t.lo)},650)};
  if($('bPlace'))$('bPlace').onclick=()=>startPick(t);
+ if($('bVote'))$('bVote').onclick=()=>vote(t.key);
  $('bPhoto').onclick=()=>{if(!ready())return;B.file.value='';B.file.click()}}
+
+function voteBlock(t){const c=tally()[t.key]||[],mine=V[NT.me]&&V[NT.me].trip===t.key,nm=id=>NT.names[id]||'Someone';
+  return`<div class="vote"><button class="bbtn ${mine?'voted':''}" id="bVote" aria-pressed="${mine}">${mine?'✓ Your vote is here':'Vote for this as our next trip'}</button><span>${c.length?`${c.length} vote${c.length>1?'s':''}: ${c.map(id=>nEsc(nm(id))).join(', ')}`:'No votes yet'}</span></div>`}
+function costBlock(t){const flyQ=encodeURIComponent('Flights from Tel Aviv to '+(t.i!=null?INFO[t.i].fly[1]:(t.place||t.title)));
+  const link=`<a class="bbtn ghost flights" href="https://www.google.com/travel/flights?q=${flyQ}" target="_blank" rel="noopener">Find flights from Tel Aviv ↗</a>`;
+  if(t.i==null)return`<h3>What it might cost</h3><p class="cnote">No estimate yet for this one.</p><div class="brow">${link}</div>`;
+  const I=INFO[t.i];return`<h3>What it might cost</h3><p class="cnote">Rough estimate per person on the ground, mid-range, for ${I.days}. In US dollars, as of December 2026.</p>
+  <table class="cost">${I.cost.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}<tr class="tot"><td>On the ground</td><td>${I.total}</td></tr><tr class="fl"><td>Flights from Tel Aviv to ${I.fly[1]}, round trip (varies a lot)</td><td>${I.fly[2]}</td></tr></table><div class="brow">${link}</div>`}
+async function vote(k){if(!ready())return;const mine=V[NT.me]&&V[NT.me].trip===k;
+  try{if(mine){delete V[NT.me];renderAll();await NT.db.doc('votes/'+NT.me).delete()}else{V[NT.me]={trip:k,by:NT.me,at:Date.now()};renderAll();await NT.db.doc('votes/'+NT.me).set({trip:k,by:NT.me,at:Date.now()})}}catch(e){say('Your vote did not save. Try again.')}}
 function renderAll(){renderList();renderDetail();B.page.classList.toggle('showd',mode==='add'||B.page.classList.contains('showd'))}
 function ready(){if(!NT.db||!NT.me){say(window.FIREBASE_CONFIG?'Could not connect to the book.':'Sign in to Claude to write in the book.');return false}if(window.needName&&needName('bName',say))return false;return true}
 async function toggle(k){if(!ready())return;const on=!isDone(k);NT.done[k]={done:on,by:NT.me,at:Date.now()};if(k[0]==='t')NT.done[+k.slice(1)]=NT.done[k];renderAll();typeof renderDone==='function'&&renderDone();
@@ -2154,6 +2198,7 @@ window.addEventListener('globepick',async e=>{if(!picking)return;const t=picking
 function alertish(t){B.pickT.textContent=t;B.pick.hidden=false;setTimeout(()=>B.pick.hidden=true,2500)}
 window.isPicking=()=>!!picking;
 function subscribe(){if(!NT.db){(NT.readyCbs=NT.readyCbs||[]).push(()=>subscribe());return}if(subs)return;subs=true;const db=NT.db;
+  db.collection('votes').onSnapshot(sn=>{V={};for(const d of sn.docs){const v=d.data()||{};if(v.trip)V[d.id]={trip:String(v.trip),by:String(v.by||d.id),at:+v.at||0}}if(onBook)renderAll()},()=>{});
   db.collection('tripinfo').onSnapshot(sn=>{INFOX={};for(const d of sn.docs){const v=d.data()||{};INFOX[d.id]={desc:String(v.desc||'')}}if(onBook)renderAll()},()=>{});
   db.collection('photos').onSnapshot(sn=>{PH=sn.docs.map(d=>{const v=d.data()||{};return{id:d.id,trip:String(v.trip||''),img:String(v.img||''),by:String(v.by||''),at:+v.at||0}});if(onBook)renderDetail()},()=>say('The pictures could not load right now.'))}
 // new trips get banners on the globe for everyone, so this listens from the start
