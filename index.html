@@ -143,7 +143,7 @@ body{background:radial-gradient(ellipse at 50% 45%,#121a2c 0%,#080c16 60%,#03050
 
 /* the trip book: a second page panned in from the right */
 #world{position:fixed;inset:0;transition:transform .75s cubic-bezier(.65,0,.35,1)}
-#book{position:fixed;inset:0;z-index:8;transform:translateX(100%);transition:transform .75s cubic-bezier(.65,0,.35,1);background:#1a120a;overflow:hidden;user-select:text;-webkit-user-select:text;touch-action:auto}
+#book{color-scheme:light;position:fixed;inset:0;z-index:8;transform:translateX(100%);transition:transform .75s cubic-bezier(.65,0,.35,1);background:#1a120a;overflow:hidden;user-select:text;-webkit-user-select:text;touch-action:auto}
 body.onbook #world{transform:translateX(-100%)}body.onbook #book{transform:none}
 #bBg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #bWrap{position:relative;height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 18px) max(28px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) max(28px,env(safe-area-inset-left,0px));color:#2e1f10}
@@ -213,6 +213,39 @@ body.onbook #world{transform:translateX(-100%)}body.onbook #book{transform:none}
 .cost .tot td{border-bottom:1.5px solid #5a3a1a;border-top:1.5px solid #5a3a1a;font:600 15px Cinzel,Georgia,serif;color:#3b2611;padding:7px 0}
 .cost .fl td{color:#6a4a26;font-style:italic;border-bottom:0}
 a.bbtn{text-decoration:none}
+
+#bTabs{display:flex;justify-content:center;gap:6px;margin:10px 0 0;border-bottom:1.5px solid rgba(90,58,26,.5)}
+.btab{position:relative;bottom:-1.5px;min-height:44px;padding:8px clamp(14px,3vw,28px);border:1.5px solid rgba(90,58,26,.5);border-bottom:0;border-radius:8px 8px 0 0;background:rgba(200,170,120,.25);font:600 clamp(14px,2.4vw,17px) Cinzel,Georgia,serif;letter-spacing:.06em;color:#6a4a26;cursor:pointer}
+.btab.on{background:#efe0bb;color:#3b2611;border-color:#5a3a1a;box-shadow:inset 0 3px 0 #8b2a1d}
+.btab:focus-visible{outline:2px solid #8b2a1d;outline-offset:2px}
+.tabp{flex:1;min-height:0;display:flex;flex-direction:column}.tabp[hidden]{display:none}
+#tab_vote,#tab_crew{overflow-y:auto;padding:14px 4px 8px;scrollbar-width:thin;scrollbar-color:#9a7a4c transparent}
+.vhint{text-align:center;margin-top:8px}
+#vList{list-style:none;margin:6px auto 0;padding:0;width:min(760px,100%)}
+#vList li{display:flex;align-items:center;gap:12px;padding:12px 6px;border-bottom:1px solid rgba(90,58,26,.3)}
+#vList li.mine{background:rgba(139,42,29,.08);border-radius:6px}
+.vr{flex:none;width:34px;text-align:center;font:600 22px Cinzel,Georgia,serif;color:#8b2a1d}
+.vm{flex:1;min-width:0}.vm b{display:block;font:19px/1.2 "IM Fell English",Georgia,serif;font-weight:400;color:#2e1f10}.vm span{display:block;font:italic 14px "IM Fell English",Georgia,serif;color:#6a4a26}
+.vb{flex:none;min-width:96px}
+#crewGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;width:min(1000px,100%);margin:0 auto}
+.ccard{position:relative;padding:18px 16px 16px;text-align:center;background:rgba(255,248,226,.35);border:1.5px solid rgba(90,58,26,.45);border-radius:6px;box-shadow:inset 0 0 18px rgba(140,100,50,.18)}
+.ccard.me{border-color:#8b2a1d}
+.av{width:96px;height:96px;margin:0 auto 10px;border-radius:50%;border:3px solid #6b4a24;box-shadow:0 0 0 3px #e9d6a6,0 0 0 4.5px #6b4a24,0 4px 10px rgba(60,30,10,.35);overflow:hidden;background:radial-gradient(circle at 40% 35%,#f6ead0,#d9bf8a);display:grid;place-items:center}
+.av img{width:100%;height:100%;object-fit:cover}.av span{font:600 32px Cinzel,Georgia,serif;color:#5a3a1a}
+.ccard h3{margin:0;font:600 20px Cinzel,Georgia,serif;color:#3b2611}.ccard h3 em{font:italic 400 14px "IM Fell English",Georgia,serif;color:#6a4a26}
+.ab{margin:4px 0 0;font:italic 16px "IM Fell English",Georgia,serif;color:#5a3a1a}
+.flags{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:10px 0 4px;font-size:22px;line-height:1}
+.cst{margin:4px 0 10px;font:italic 14px "IM Fell English",Georgia,serif;color:#6a4a26}.cst b{font-weight:400;color:#3b2611}
+#crewEdit{width:min(620px,100%);margin:20px auto 0;padding:16px 18px;border:1.5px solid #5a3a1a;border-radius:6px;background:rgba(255,248,226,.45)}
+#crewEdit h3{margin:0 0 4px;font:600 18px Cinzel,Georgia,serif;color:#3b2611}
+.lab{display:block;margin:14px 0 0;font:600 13px Cinzel,Georgia,serif;letter-spacing:.04em;color:#5a3a1a}
+.lab input,#ctyQ{display:block;width:100%;margin-top:6px;background:rgba(255,248,226,.6);border:0;border-bottom:1.5px solid #6b4a24;padding:9px 10px;font:17px "IM Fell English",Georgia,serif;color:#2e1f10}
+.ctyw{margin-top:16px}
+.ctyb{width:100%;min-height:46px;display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border:1.5px solid #5a3a1a;border-radius:4px;background:linear-gradient(#f6ead0,#e3cb98);font:600 15px Cinzel,Georgia,serif;color:#3b2611;cursor:pointer;text-align:left}
+.ctyp{margin-top:6px;border:1.5px solid #6b4a24;border-radius:4px;background:#f6ecd2;padding:8px}
+#ctyL{list-style:none;margin:8px 0 0;padding:0;max-height:min(42vh,320px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#9a7a4c transparent}
+#ctyL label{display:flex;align-items:center;gap:10px;padding:7px 6px;border-bottom:1px solid rgba(90,58,26,.15);font:17px "IM Fell English",Georgia,serif;color:#2e1f10;cursor:pointer}
+#ctyL input{width:20px;height:20px;accent-color:#8b2a1d}#ctyL .fl{font-size:20px}
 /* crew chat, bottom-left */
 #chat{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:7;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:calc(100vw - 90px);transition:transform .35s ease;user-select:text;-webkit-user-select:text;touch-action:auto}
 #chat.lift{transform:translateY(calc(-1 * var(--lift,0px)))}
@@ -271,8 +304,8 @@ a.bbtn{text-decoration:none}
 <div id="pickBar" hidden><span id="pickText"></span><button id="pickX" aria-label="Cancel">&times;</button></div>
 <section id="book" aria-label="The book of journeys" aria-hidden="true"><svg id="bBg" aria-hidden="true"></svg>
 <div id="bWrap"><header id="bHead"><button id="handBack" aria-label="Back to the globe"></button><h1>The Book of Journeys</h1></header>
-<div id="bLead" aria-live="polite"></div><div id="bGrid"><nav id="bNav" aria-label="Trips"><ul id="bList"></ul><button id="bAdd" class="bbtn add"><span>+</span> Add a new trip</button></nav>
-<article id="bDetailWrap"><button id="bListBack" class="blink">&lsaquo; All trips</button><div id="bDetail"></div></article></div>
+<div id="bTabs" role="tablist"><button class="btab on" role="tab" aria-selected="true" data-t="trips">Trips</button><button class="btab" role="tab" aria-selected="false" data-t="vote">Vote</button><button class="btab" role="tab" aria-selected="false" data-t="crew">Crew</button></div><div id="tab_trips" class="tabp"><div id="bGrid"><nav id="bNav" aria-label="Trips"><ul id="bList"></ul><button id="bAdd" class="bbtn add"><span>+</span> Add a new trip</button></nav>
+<article id="bDetailWrap"><button id="bListBack" class="blink">&lsaquo; All trips</button><div id="bDetail"></div></article></div></div><div id="tab_vote" class="tabp" hidden><div id="bLead" aria-live="polite"></div><p class="cnote vhint">One vote each. Tap a trip to vote for it, or tap your vote again to take it back.</p><ol id="vList"></ol></div><div id="tab_crew" class="tabp" hidden><div id="crewGrid"></div><div id="crewEdit" hidden></div><input type="file" id="avFile" accept="image/*" hidden></div>
 <input id="bName" hidden maxlength="30" placeholder="Your name" aria-label="Your name"><p id="bMsg" role="status"></p></div>
 <input type="file" id="bFile" accept="image/*" multiple hidden></section>
 <div id="lightbox" hidden><img id="lbImg" alt="Picture from the trip book"></div>
@@ -2164,7 +2197,7 @@ function costBlock(t){const flyQ=encodeURIComponent('Flights from Tel Aviv to '+
   <table class="cost">${I.cost.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}<tr class="tot"><td>On the ground</td><td>${I.total}</td></tr><tr class="fl"><td>Flights from Tel Aviv to ${I.fly[1]}, round trip (varies a lot)</td><td>${I.fly[2]}</td></tr></table><div class="brow">${link}</div>`}
 async function vote(k){if(!ready())return;const mine=V[NT.me]&&V[NT.me].trip===k;
   try{if(mine){delete V[NT.me];renderAll();await NT.db.doc('votes/'+NT.me).delete()}else{V[NT.me]={trip:k,by:NT.me,at:Date.now()};renderAll();await NT.db.doc('votes/'+NT.me).set({trip:k,by:NT.me,at:Date.now()})}}catch(e){say('Your vote did not save. Try again.')}}
-function renderAll(){renderList();renderDetail();B.page.classList.toggle('showd',mode==='add'||B.page.classList.contains('showd'))}
+function renderAll(){renderList();renderDetail();if(typeof tab!=='undefined'){if(tab==='vote')renderVote();if(tab==='crew')renderCrew()}B.page.classList.toggle('showd',mode==='add'||B.page.classList.contains('showd'))}
 function ready(){if(!NT.db||!NT.me){say(window.FIREBASE_CONFIG?'Could not connect to the book.':'Sign in to Claude to write in the book.');return false}if(window.needName&&needName('bName',say))return false;return true}
 async function toggle(k){if(!ready())return;const on=!isDone(k);NT.done[k]={done:on,by:NT.me,at:Date.now()};if(k[0]==='t')NT.done[+k.slice(1)]=NT.done[k];renderAll();typeof renderDone==='function'&&renderDone();
   try{await NT.db.doc('trips/'+k).set({done:on,by:NT.me,at:Date.now()})}catch(e){say('That did not save. Try again.')}}
@@ -2198,6 +2231,8 @@ window.addEventListener('globepick',async e=>{if(!picking)return;const t=picking
 function alertish(t){B.pickT.textContent=t;B.pick.hidden=false;setTimeout(()=>B.pick.hidden=true,2500)}
 window.isPicking=()=>!!picking;
 function subscribe(){if(!NT.db){(NT.readyCbs=NT.readyCbs||[]).push(()=>subscribe());return}if(subs)return;subs=true;const db=NT.db;
+  db.collection('crew').onSnapshot(sn=>{const C={};for(const d of sn.docs){const v=d.data()||{};C[d.id]={about:String(v.about||'').slice(0,80),avatar:String(v.avatar||''),countries:Array.isArray(v.countries)?v.countries.map(String):[],name:String(v.name||'').slice(0,30),at:+v.at||0}}
+    if(CREW[NT.me]&&saveT)C[NT.me]=CREW[NT.me];CREW=C;if(onBook&&tab==='crew')renderCrew()},()=>{});
   db.collection('votes').onSnapshot(sn=>{V={};for(const d of sn.docs){const v=d.data()||{};if(v.trip)V[d.id]={trip:String(v.trip),by:String(v.by||d.id),at:+v.at||0}}if(onBook)renderAll()},()=>{});
   db.collection('tripinfo').onSnapshot(sn=>{INFOX={};for(const d of sn.docs){const v=d.data()||{};INFOX[d.id]={desc:String(v.desc||'')}}if(onBook)renderAll()},()=>{});
   db.collection('photos').onSnapshot(sn=>{PH=sn.docs.map(d=>{const v=d.data()||{};return{id:d.id,trip:String(v.trip||''),img:String(v.img||''),by:String(v.by||''),at:+v.at||0}});if(onBook)renderDetail()},()=>say('The pictures could not load right now.'))}
@@ -2205,6 +2240,54 @@ function subscribe(){if(!NT.db){(NT.readyCbs=NT.readyCbs||[]).push(()=>subscribe
 function watchX(db){db.collection('xtrips').onSnapshot(sn=>{X={};for(const d of sn.docs){const v=d.data()||{};X[d.id]={title:String(v.title||'Untitled').slice(0,80),place:String(v.place||'').slice(0,60),desc:String(v.desc||'').slice(0,1200),by:String(v.by||''),at:+v.at||0,la:typeof v.la==='number'?v.la:null,lo:typeof v.lo==='number'?v.lo:null}}
   window.GLOBE&&GLOBE.syncPins(Object.entries(X).filter(([,v])=>v.la!=null).map(([id,v])=>({key:'x'+id,title:v.title,la:v.la,lo:v.lo})));if(onBook)renderAll()},()=>{})}
 if(NT.db)watchX(NT.db);else(NT.readyCbs=NT.readyCbs||[]).push(watchX);
+// tabs: Trips / Vote / Crew
+let tab='trips',CREW={},editing=false,ctyOpen=false,ctyQ='',saveT=null;
+const CTY=[["AF","Afghanistan"],["AL","Albania"],["DZ","Algeria"],["AS","American Samoa"],["AD","Andorra"],["AO","Angola"],["AI","Anguilla"],["AG","Antigua and Barbuda"],["AR","Argentina"],["AM","Armenia"],["AW","Aruba"],["AU","Australia"],["AT","Austria"],["AZ","Azerbaijan"],["BS","Bahamas"],["BH","Bahrain"],["BD","Bangladesh"],["BB","Barbados"],["BY","Belarus"],["BE","Belgium"],["BZ","Belize"],["BJ","Benin"],["BM","Bermuda"],["BT","Bhutan"],["BO","Bolivia"],["BA","Bosnia and Herzegovina"],["BW","Botswana"],["BR","Brazil"],["BN","Brunei"],["BG","Bulgaria"],["BF","Burkina Faso"],["BI","Burundi"],["KH","Cambodia"],["CM","Cameroon"],["CA","Canada"],["CV","Cape Verde"],["KY","Cayman Islands"],["CF","Central African Republic"],["TD","Chad"],["CL","Chile"],["CN","China"],["CO","Colombia"],["KM","Comoros"],["CG","Congo"],["CK","Cook Islands"],["CR","Costa Rica"],["HR","Croatia"],["CU","Cuba"],["CW","Curaçao"],["CY","Cyprus"],["CZ","Czech Republic"],["CI","Côte d'Ivoire"],["CD","DR Congo"],["DK","Denmark"],["DJ","Djibouti"],["DM","Dominica"],["DO","Dominican Republic"],["EC","Ecuador"],["EG","Egypt"],["SV","El Salvador"],["GQ","Equatorial Guinea"],["ER","Eritrea"],["EE","Estonia"],["SZ","Eswatini"],["ET","Ethiopia"],["FO","Faroe Islands"],["FJ","Fiji"],["FI","Finland"],["FR","France"],["GF","French Guiana"],["PF","French Polynesia"],["GA","Gabon"],["GM","Gambia"],["GE","Georgia"],["DE","Germany"],["GH","Ghana"],["GI","Gibraltar"],["GR","Greece"],["GL","Greenland"],["GD","Grenada"],["GP","Guadeloupe"],["GU","Guam"],["GT","Guatemala"],["GG","Guernsey"],["GN","Guinea"],["GW","Guinea-Bissau"],["GY","Guyana"],["HT","Haiti"],["HN","Honduras"],["HK","Hong Kong"],["HU","Hungary"],["IS","Iceland"],["IN","India"],["ID","Indonesia"],["IR","Iran"],["IQ","Iraq"],["IE","Ireland"],["IM","Isle of Man"],["IL","Israel"],["IT","Italy"],["JM","Jamaica"],["JP","Japan"],["JE","Jersey"],["JO","Jordan"],["KZ","Kazakhstan"],["KE","Kenya"],["KI","Kiribati"],["KW","Kuwait"],["KG","Kyrgyzstan"],["LA","Laos"],["LV","Latvia"],["LB","Lebanon"],["LS","Lesotho"],["LR","Liberia"],["LY","Libya"],["LI","Liechtenstein"],["LT","Lithuania"],["LU","Luxembourg"],["MO","Macao"],["MG","Madagascar"],["MW","Malawi"],["MY","Malaysia"],["MV","Maldives"],["ML","Mali"],["MT","Malta"],["MH","Marshall Islands"],["MQ","Martinique"],["MR","Mauritania"],["MU","Mauritius"],["MX","Mexico"],["FM","Micronesia"],["MD","Moldova"],["MC","Monaco"],["MN","Mongolia"],["ME","Montenegro"],["MS","Montserrat"],["MA","Morocco"],["MZ","Mozambique"],["MM","Myanmar"],["NA","Namibia"],["NR","Nauru"],["NP","Nepal"],["NL","Netherlands"],["NC","New Caledonia"],["NZ","New Zealand"],["NI","Nicaragua"],["NE","Niger"],["NG","Nigeria"],["NU","Niue"],["KP","North Korea"],["MK","North Macedonia"],["MP","Northern Mariana Islands"],["NO","Norway"],["OM","Oman"],["PK","Pakistan"],["PW","Palau"],["PS","Palestine"],["PA","Panama"],["PG","Papua New Guinea"],["PY","Paraguay"],["PE","Peru"],["PH","Philippines"],["PL","Poland"],["PT","Portugal"],["PR","Puerto Rico"],["QA","Qatar"],["RO","Romania"],["RU","Russia"],["RW","Rwanda"],["RE","Réunion"],["KN","Saint Kitts and Nevis"],["LC","Saint Lucia"],["VC","Saint Vincent and the Grenadines"],["WS","Samoa"],["SM","San Marino"],["ST","Sao Tome and Principe"],["SA","Saudi Arabia"],["SN","Senegal"],["RS","Serbia"],["SC","Seychelles"],["SL","Sierra Leone"],["SG","Singapore"],["SX","Sint Maarten (Dutch part)"],["SK","Slovakia"],["SI","Slovenia"],["SB","Solomon Islands"],["SO","Somalia"],["ZA","South Africa"],["KR","South Korea"],["SS","South Sudan"],["ES","Spain"],["LK","Sri Lanka"],["SD","Sudan"],["SR","Suriname"],["SE","Sweden"],["CH","Switzerland"],["SY","Syria"],["TW","Taiwan"],["TJ","Tajikistan"],["TZ","Tanzania"],["TH","Thailand"],["TL","Timor-Leste"],["TG","Togo"],["TO","Tonga"],["TT","Trinidad and Tobago"],["TN","Tunisia"],["TR","Turkey"],["TM","Turkmenistan"],["TC","Turks and Caicos Islands"],["TV","Tuvalu"],["UG","Uganda"],["UA","Ukraine"],["AE","United Arab Emirates"],["GB","United Kingdom"],["US","United States"],["UY","Uruguay"],["UZ","Uzbekistan"],["VU","Vanuatu"],["VA","Vatican City"],["VE","Venezuela"],["VN","Vietnam"],["VG","Virgin Islands, British"],["VI","Virgin Islands, U.S."],["EH","Western Sahara"],["YE","Yemen"],["ZM","Zambia"],["ZW","Zimbabwe"]],CN=Object.fromEntries(CTY);
+const flag=cc=>String.fromCodePoint(...[...cc.toUpperCase()].map(c=>127397+c.charCodeAt(0)));
+function setTab(t){tab=t;document.querySelectorAll('.btab').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  for(const id of ['trips','vote','crew'])$('tab_'+id).hidden=id!==t;if(t!=='trips')B.page.classList.remove('showd');renderAll()}
+document.querySelectorAll('.btab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+async function renderVote(){const c=tally(),L=trips().map(t=>[t,c[t.key]||[]]).sort((a,b)=>b[1].length-a[1].length||0);await resolveNames(Object.values(V).map(v=>v.by));
+  const nm=id=>NT.names[id]||(CREW[id]&&CREW[id].name)||'Someone',myv=V[NT.me]&&V[NT.me].trip;
+  $('vList').innerHTML=L.map(([t,vs],i)=>`<li class="${myv===t.key?'mine':''}"><span class="vr">${vs.length?i+1:'·'}</span><div class="vm"><b>${nEsc(t.title)}</b><span>${vs.length?vs.map(id=>nEsc(nm(id))).join(', '):'No votes yet'}</span></div>${seals(vs.length)}<button class="bbtn ${myv===t.key?'voted':''} vb" data-k="${nEsc(t.key)}">${myv===t.key?'✓ Your vote':'Vote'}</button></li>`).join('')}
+$('vList').addEventListener('click',e=>{const b=e.target.closest('.vb');if(b)vote(b.dataset.k)});
+// crew: everyone who has made a profile, and you
+const ini=n=>(n||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+async function renderCrew(){const ids=Object.keys(CREW);if(NT.me&&!ids.includes(NT.me))ids.unshift(NT.me);await resolveNames(ids);
+  const nameOf=id=>(NT.names[id]&&NT.names[id]!=='Someone'?NT.names[id]:(CREW[id]&&CREW[id].name))||(id===NT.me?'You':'Someone');
+  ids.sort((a,b)=>(a===NT.me?-1:b===NT.me?1:((CREW[a]||{}).at||0)-((CREW[b]||{}).at||0)));
+  $('crewGrid').innerHTML=ids.length?ids.map(id=>{const p=CREW[id]||{},cs=(p.countries||[]).filter(c=>CN[c]),me=id===NT.me,vt=V[id]&&trips().find(t=>t.key===V[id].trip);
+   return`<article class="ccard ${me?'me':''}"><div class="av">${okImg(p.avatar)?`<img src="${p.avatar}" alt="">`:`<span>${nEsc(ini(nameOf(id)))}</span>`}</div>
+    <h3>${nEsc(nameOf(id))}${me?' <em>(you)</em>':''}</h3>${p.about?`<p class="ab" dir="auto">${nEsc(p.about)}</p>`:''}
+    <div class="flags">${cs.map(c=>`<span title="${nEsc(CN[c])}">${flag(c)}</span>`).join('')}</div>
+    <p class="cst">${cs.length?`${cs.length} countr${cs.length>1?'ies':'y'} visited`:me?'No countries picked yet':'No countries yet'}${vt?` · votes for <b>${nEsc(vt.title)}</b>`:''}</p>
+    ${me?`<button class="bbtn" id="cEdit">${editing?'Done':'Edit my profile'}</button>`:''}</article>`}).join(''):'<p class="cnote">No one has made a profile yet.</p>';
+  if($('cEdit'))$('cEdit').onclick=()=>{if(!editing&&!ready())return;editing=!editing;ctyOpen=false;$('crewEdit').innerHTML='';renderCrew()};
+  if(!editing){$('crewEdit').hidden=true;$('crewEdit').innerHTML=''}else if(!$('crewEdit').innerHTML)renderEditor()}
+function renderEditor(){const ed=$('crewEdit');ed.hidden=!editing;if(!editing)return;const p=CREW[NT.me]||{},sel=new Set(p.countries||[]);
+  ed.innerHTML=`<h3>My profile</h3><div class="brow"><button class="bbtn" id="avBtn">${okImg(p.avatar)?'Change picture':'Add a picture'}</button>${okImg(p.avatar)?'<button class="blink" id="avDel">Remove picture</button>':''}</div>
+   <label class="lab">About me<input id="abIn" maxlength="80" value="${nEsc(p.about||'')}" placeholder="e.g. Navigator, snack keeper, always cold" dir="auto"></label>
+   <div class="ctyw"><button class="ctyb" id="ctyBtn" aria-expanded="${ctyOpen}">Select countries you've been to <span>${sel.size?`(${sel.size})`:''} ▾</span></button>
+   <div class="ctyp" id="ctyP" ${ctyOpen?'':'hidden'}><input id="ctyQ" placeholder="Search countries…" value="${nEsc(ctyQ)}" aria-label="Search countries" autocomplete="off"><ul id="ctyL"></ul></div></div>`;
+  $('avBtn').onclick=()=>{$('avFile').value='';$('avFile').click()};if($('avDel'))$('avDel').onclick=()=>saveMe({avatar:''});
+  $('abIn').onchange=()=>saveMe({about:$('abIn').value.trim().slice(0,80)});
+  $('ctyBtn').onclick=()=>{ctyOpen=!ctyOpen;renderEditor();if(ctyOpen)$('ctyQ').focus()};
+  if(ctyOpen){const draw=()=>{const q=ctyQ.trim().toLowerCase(),cur=new Set((CREW[NT.me]||{}).countries||[]);
+     const sc=n=>{n=n.toLowerCase();return !q?0:n.startsWith(q)?0:n.split(/[\s-]/).some(w=>w.startsWith(q))?1:2};const L=CTY.filter(([c,n])=>!q||n.toLowerCase().includes(q)).sort((a,b)=>q?sc(a[1])-sc(b[1]):(cur.has(b[0])-cur.has(a[0])));
+     $('ctyL').innerHTML=L.map(([c,n])=>`<li><label><input type="checkbox" data-c="${c}" ${cur.has(c)?'checked':''}><span class="fl">${flag(c)}</span>${nEsc(n)}</label></li>`).join('')||'<li class="cnote">No country by that name.</li>'};
+   draw();$('ctyQ').oninput=e=>{ctyQ=e.target.value;draw()};
+   $('ctyL').onchange=e=>{const c=e.target.dataset.c;if(!c)return;const cur=new Set((CREW[NT.me]||{}).countries||[]);e.target.checked?cur.add(c):cur.delete(c);
+     CREW[NT.me]=Object.assign({},CREW[NT.me]||{},{countries:[...cur]});$('ctyBtn').querySelector('span').textContent=(cur.size?`(${cur.size})`:'')+' ▾';
+     clearTimeout(saveT);saveT=setTimeout(()=>{saveMe({});renderCrewCardsOnly()},700)}}}
+function renderCrewCardsOnly(){renderCrew()}
+async function saveMe(patch){if(!ready())return;const p=Object.assign({about:'',avatar:'',countries:[]},CREW[NT.me]||{},patch);CREW[NT.me]=p;
+  const nm=(NT.names[NT.me]&&NT.names[NT.me]!=='Someone'?NT.names[NT.me]:NT.myName)||'';
+  try{await NT.db.doc('crew/'+NT.me).set({about:String(p.about||'').slice(0,80),avatar:okImg(p.avatar)?p.avatar:'',countries:(p.countries||[]).filter(c=>CN[c]).slice(0,250),by:NT.me,name:nm.slice(0,30),at:p.at||Date.now()});say('')}catch(e){say('Your profile did not save. Try again.')}
+  if(patch.avatar!==undefined||patch.about!==undefined){$('crewEdit').innerHTML='';renderCrew()}}
+$('avFile').onchange=async()=>{const f=$('avFile').files[0];if(!f)return;say('Adding your picture…');
+  try{const url=URL.createObjectURL(f),im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url}),S=256,c=document.createElement('canvas');c.width=c.height=S;
+   const s=Math.min(im.naturalWidth,im.naturalHeight);c.getContext('2d').drawImage(im,(im.naturalWidth-s)/2,(im.naturalHeight-s)/2,s,s,0,0,S,S);URL.revokeObjectURL(url);await saveMe({avatar:c.toDataURL('image/jpeg',.82)});say('')}catch(e){say('That picture could not be read.')}};
+
 $('handGo').innerHTML=handSVG('hg')+'<span>Trip book</span>';$('handBack').innerHTML=handSVG('hb')+'<span>Back to globe</span>';
 })();
 
