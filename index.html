@@ -177,7 +177,7 @@ body.onbook #world{transform:translateX(-100%)}body.onbook #book{transform:none}
 #bDetail h3{margin:22px 0 10px;font:600 18px Cinzel,Georgia,serif;letter-spacing:.05em;color:#3b2611}
 .bsub{margin:4px 0 0;font:italic 17px "IM Fell English",Georgia,serif;color:#6a4a26}.bsub em{color:#8b2a1d}
 .dh{display:flex;align-items:center;gap:14px}
-.orn{text-align:center;font-size:24px;color:#8a6030;margin:10px 0;letter-spacing:1em}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}.orn i{flex:0 1 90px;height:1.5px;background:linear-gradient(90deg,transparent,#8a6030)}.orn i:last-child{transform:scaleX(-1)}.orn span{width:46px;height:46px;border-radius:50%;background:#ecdcb4;border:1.5px solid #6b4a24;box-shadow:0 0 0 3px rgba(236,220,180,.6),0 0 0 4.5px rgba(107,74,36,.5);display:grid;place-items:center}.orn span svg{width:32px;height:32px}
 #bDesc p{margin:0 0 4px;font:19px/1.55 "IM Fell English",Georgia,serif;max-width:62ch}
 #bDesc textarea,#bNew input,#bNew textarea{width:100%;background:rgba(255,248,226,.45);border:0;border-bottom:1.5px solid #6b4a24;border-radius:3px 3px 0 0;padding:9px 10px;font:18px/1.4 "IM Fell English",Georgia,serif;color:#2e1f10;resize:vertical}
 #bNew label{display:block;margin:14px 0 0;font:600 14px Cinzel,Georgia,serif;letter-spacing:.04em;color:#5a3a1a}
@@ -1157,7 +1157,7 @@ addEventListener('resize',drawOpen);
 }
 // bridge for the trip book: fly somewhere, banners for trips the crew adds, and tapping the globe to place one
 {const XP={};let down=null;
-ICO.custom=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#ecdcb4" stroke="#3a2614" stroke-width="1.3"/><path d="M12 3.5l2 8.5-2 8.5-2-8.5Z" fill="#8b2a1d" stroke="#3a2614" stroke-width=".8" stroke-linejoin="round"/><path d="M3.5 12l8.5-2 8.5 2-8.5 2Z" fill="#c9a25a" stroke="#3a2614" stroke-width=".8" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="#3a2614"/></svg>`;
+window.ICO_=ICO;ICO.custom=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#ecdcb4" stroke="#3a2614" stroke-width="1.3"/><path d="M12 3.5l2 8.5-2 8.5-2-8.5Z" fill="#8b2a1d" stroke="#3a2614" stroke-width=".8" stroke-linejoin="round"/><path d="M3.5 12l8.5-2 8.5 2-8.5 2Z" fill="#c9a25a" stroke="#3a2614" stroke-width=".8" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="#3a2614"/></svg>`;
 window.GLOBE={flyTo(la,lo){const a1=0.9,dl=((lo-lon+540)%360)-180,far=Math.hypot(dl*Math.cos(lat*D),la-lat);spin=false;vlon=vlat=0;
     fly={t0:performance.now(),d:1200+Math.min(1400,far*9),a0:alt,a1,b:Math.max(0,Math.min(1.6,far/70)-Math.max(0,alt-a1)*.5),la0:lat,la1:la,lo0:lon,dl,cb:()=>{dirty=true}}},
   syncPins(list){const keep=new Set(list.map(t=>t.key));
@@ -2103,34 +2103,36 @@ C.send.innerHTML=NE.send.innerHTML.replace(/nqg/g,'cqg');
 render();
 })();
 
-// an engraved pointing hand (manicule) in the parchment beige of the HUD: ruffled cuff, sleeve, knuckles, nail, hatching
+// an engraved pointing hand (manicule) in the parchment beige of the HUD: cuff, thumb raised over the back of the hand, long index finger, three curled fingers, line hatching
 function handSVG(u){const ink='#3a2614';
- const hand='M26 36C40 28 62 23 78 23.5C86 23.8 92 25 98 27.2C116 28.2 146 29.6 168 30.6C178 31 186 33.6 187.5 38.6C188.6 43 184.6 46.6 177 46.8C156 47.2 128 47.3 108 47.6C112.5 49 115.6 52 114.6 55.6C116.8 57.6 117.3 61.6 114.4 64.2C116.4 66.6 116.4 71 112.6 73.4C114 76.4 112.4 80.6 107 82.2C97 85.2 80 86.6 66 84.6C52 83 40 80 26 76Z';
- const thumb='M66 41.5C80 38.8 96 40.2 107 44.6C113 47 114.6 52.6 110.4 55.4C106 58.2 96 57.2 86 55.6C78 54.4 70 53.6 64 53.2';
- const hatch=(x0,x1,y0,y1,step,ang)=>{let d='';for(let x=x0;x<x1;x+=step)d+=`M${x} ${y1}l${ang} ${y0-y1}`;return d};
- return`<svg viewBox="0 0 200 100" aria-hidden="true"><defs>
- <linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6ead0"/><stop offset=".55" stop-color="#e8d5ab"/><stop offset="1" stop-color="#c9a873"/></linearGradient>
- <linearGradient id="${u}c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8925c"/><stop offset=".5" stop-color="#e4d3ad"/><stop offset="1" stop-color="#cdb084"/></linearGradient>
- <clipPath id="${u}h"><path d="${hand}"/></clipPath></defs>
- <g stroke="${ink}" stroke-linecap="round" stroke-linejoin="round">
- <path d="${hand}" fill="url(#${u}s)" stroke-width="2.4"/>
- <g clip-path="url(#${u}h)" fill="none" stroke-width=".75">
-  <path d="${hatch(40,118,60,90,3.2,9)}" opacity=".55"/><path d="${hatch(100,186,40,48,2.6,4)}" opacity=".45"/>
-  <path d="M44 40C54 36 64 34 76 33.5M48 46C58 42 66 41 74 40.5" opacity=".45"/>
-  <path d="M84 27C86 30 86 33 84 35" opacity=".6"/>
- </g>
- <path d="M2 20C10 18 24 18 32 20C35 38 35 66 32 82C24 84 10 84 2 82Z" fill="url(#${u}c)" stroke-width="2.2"/>
- <path d="${hatch(4,31,22,80,2.6,0)}" fill="none" stroke-width=".7" opacity=".55"/>
- <path d="M32 20C29 24 35 27 32 31C29 35 35 38 32 42C29 46 35 49 32 53C29 57 35 60 32 64C29 68 35 71 32 75C30 78 34 80 32 82" fill="#f3e6c6" stroke-width="1.6"/>
- <path d="M30 22C27 27 33 30 30 34M30 45C27 49 33 52 30 56M30 67C27 71 33 74 30 78" fill="none" stroke-width=".7" opacity=".6"/>
- <path d="${thumb}" fill="#f1e3c0" stroke-width="2"/>
- <path d="M74 45C86 43.6 98 45 106 48.4" fill="none" stroke-width=".8" opacity=".55"/>
- <path d="M101 50.5C104 51.6 106.6 53.4 107 55" fill="none" stroke-width=".9" opacity=".6"/>
- <path d="M108 47.6C102 47.8 98 48.6 94 50M114.6 55.6C108 56.6 101 57.2 95 57.4M114.4 64.2C107 65 100 65.4 94 65.2M112.6 73.4C106 74.6 99 75 93 74.6" fill="none" stroke-width="1.7"/>
- <path d="M109 58.5C111 60 111 62.4 109 63.6M108 67.6C110 69.2 110 71.4 108 72.6M105 76.6C107 78.2 106.6 80.4 104.4 81.2" fill="none" stroke-width=".9" opacity=".7"/>
- <path d="M168.6 31.4C174.6 31 180.6 32.4 184 35.4C181 37.8 175 38.6 169 38" fill="#fbf3de" stroke-width="1.2"/>
- <path d="M127 29.6C129.6 33 129.6 42 127 46.8M131 29.8C133 33.6 133 42.4 131 46.6M154 30.6C156.4 34 156.4 42.6 154 46.8" fill="none" stroke-width=".85" opacity=".65"/>
- <path d="M98 27.2C101 30 101.6 33.6 99.6 36.6" fill="none" stroke-width="1" opacity=".7"/>
+ const back='M93 100C140 82 186 70 226 60C272 42 330 22 366 12C381 8 390 15 386 25C377 42 352 64 330 82L332 92C402 99 468 104 522 109C540 111 542 140 524 143C468 144 410 144 362 143L252 232C206 238 150 236 93 230Z';
+ const thumb='M224 64C266 42 328 22 366 12C381 8 390 15 386 25C377 42 352 64 330 82C312 96 294 102 276 100C254 98 238 86 224 64Z';
+ const f=[ 'M216 206C248 198 288 204 309 221C322 233 317 255 296 258C270 262 240 253 220 245C206 239 204 212 216 206Z',
+   'M238 172C280 163 330 167 352 187C365 199 359 222 338 225C310 229 271 221 246 211C230 204 226 178 238 172Z',
+   'M268 138C310 131 360 133 381 147C394 157 389 176 370 179C340 183 300 179 276 172C260 167 256 142 268 138Z'];
+ const cuff='M8 90C30 86 70 86 95 85C101 130 101 190 95 232C70 236 30 238 10 240C1 190 1 135 8 90Z';
+ const H=(x0,x1,y0,y1,step,dx,w,o)=>{let d='';for(let x=x0;x<x1;x+=step)d+=`M${x.toFixed(1)} ${y1}l${dx} ${y0-y1}`;return`<path d="${d}" stroke-width="${w}" opacity="${o}"/>`};
+ const id=k=>`${u}${k}`;
+ return`<svg viewBox="0 0 548 268" aria-hidden="true"><defs>
+ <linearGradient id="${id('s')}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8eed6"/><stop offset=".55" stop-color="#ecdab2"/><stop offset="1" stop-color="#d6b986"/></linearGradient>
+ <linearGradient id="${id('c')}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c7a46e"/><stop offset=".45" stop-color="#eedfba"/><stop offset="1" stop-color="#d3b686"/></linearGradient>
+ <clipPath id="${id('b')}"><path d="${back}"/></clipPath><clipPath id="${id('t')}"><path d="${thumb}"/></clipPath><clipPath id="${id('k')}"><path d="${cuff}"/></clipPath>
+ ${f.map((d,k)=>`<clipPath id="${id('f'+k)}"><path d="${d}"/></clipPath>`).join('')}</defs>
+ <g stroke="${ink}" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path d="${back}" fill="url(#${id('s')})" stroke-width="5.5"/>
+ <g clip-path="url(#${id('b')})">${H(90,370,150,240,4.2,22,1.1,.55)}${H(330,530,126,146,3.4,5,1,.5)}
+  <path d="M110 120C150 104 190 96 232 92M112 140C152 126 192 120 230 118M118 165C156 154 190 150 226 150" stroke-width="1.2" opacity=".45"/>
+  <path d="M420 106C426 114 426 130 420 140M440 107C446 116 446 131 440 141M494 108C501 116 501 131 494 141" stroke-width="1.6" opacity=".6"/></g>
+ <path d="M500 109C513 109 527 113 533 121C526 127 513 128 500 126" fill="#fbf5e4" stroke-width="2.2"/>
+ ${f.map((d,k)=>`<path d="${d}" fill="url(#${id('s')})" stroke-width="5"/><g clip-path="url(#${id('f'+k)})">${H(200,400,(k===2?150:k===1?195:226),(k===2?184:k===1?230:262),3.6,10,1,.55)}</g>`).join('')}
+ <path d="M368 145C375 152 376 165 370 172M343 189C350 196 351 210 344 218M300 224C306 231 307 244 300 251" stroke-width="1.5" opacity=".65"/>
+ <path d="M276 150C286 147 300 147 312 149M250 185C262 181 278 181 292 184M226 218C238 214 252 214 264 217" stroke-width="1.3" opacity=".5"/>
+ <g clip-path="url(#${id('b')})"><path d="M262 60C290 46 320 36 348 28M276 76C300 64 324 54 346 46" stroke-width="1.2" opacity=".45"/></g>
+ <path d="M362 15C372 12 382 13 386 20C381 26 371 28 362 25" fill="#fbf5e4" stroke-width="2"/>
+ <path d="M330 82C314 95 298 101 280 101C266 100 252 94 242 86" stroke-width="3.4"/><path d="M330 82C342 90 350 96 354 102" stroke-width="2.4" opacity=".8"/>
+ <path d="${cuff}" fill="url(#${id('c')})" stroke-width="5.5"/>
+ <g clip-path="url(#${id('k')})">${H(8,96,80,244,4.4,0,1.2,.55)}</g>
+ <path d="M78 87C84 130 84 190 78 234" stroke-width="3.4"/><path d="M87 86C93 130 93 190 87 233" stroke-width="1.3" opacity=".6"/>
  </g></svg>`}
 {const w=document.createElement('div');w.id='world';const keep=new Set(['book','chat','lightbox','pickBar']);[...document.body.children].filter(e=>e.tagName!=='SCRIPT'&&!keep.has(e.id)).forEach(e=>w.appendChild(e));document.body.insertBefore(w,document.body.firstChild)}
 // ---- the Book of Journeys: a second page, panned in from the right ----
@@ -2174,7 +2176,7 @@ async function renderDetail(){if(mode==='add'){B.detail.innerHTML=`<h2>A new jou
  const ph=PH.filter(p=>p.trip===t.key).sort((a,b)=>a.at-b.at);await resolveNames(ph.map(p=>p.by).concat(t.by?[t.by]:[]).concat(Object.values(V).map(v=>v.by)));
  const nm=id=>NT.names[id]||'Someone';
  B.detail.innerHTML=`<div class="dh"><button class="bck big" data-k="${nEsc(t.key)}" aria-pressed="${isDone(t.key)}" aria-label="Mark done">${box(isDone(t.key))}</button><div><h2>${nEsc(t.title)}</h2><p class="bsub">${nEsc(t.place||'')}${isDone(t.key)?' · <em>done!</em>':''}</p></div></div>
-  <div class="orn" aria-hidden="true">❦</div>
+  <div class="orn" aria-hidden="true"><i></i><span>${(window.ICO_||{})[t.i!=null?(window.TRIPS_[t.i]||{}).sc:'custom']||''}</span><i></i></div>
   <div id="bDesc"><p dir="auto">${nEsc(t.desc||'No description yet.')}</p><button class="blink" id="bEdit">Edit description</button></div>
   ${voteBlock(t)}${costBlock(t)}
   <div class="brow">${t.la!=null?`<button class="bbtn" id="bFly">Show on the globe</button>`:''}${t.key[0]==='x'?`<button class="bbtn ghost" id="bPlace">${t.la!=null?'Move its banner':'Place its banner on the globe'}</button>`:''}</div>
