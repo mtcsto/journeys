@@ -140,6 +140,41 @@ body{background:radial-gradient(ellipse at 50% 45%,#121a2c 0%,#080c16 60%,#03050
 #scrList .ck:focus-visible{outline:2px solid #8b2a1d;outline-offset:-4px;border-radius:6px}
 @media(max-width:600px){#nList li{font-size:16px}#nIn{padding:22px 38px 18px}}
 @media(prefers-reduced-motion:reduce){#notes,#nBody,#scr{transition:none}}
+/* crew chat, bottom-left */
+#chat{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:7;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:calc(100vw - 90px);transition:transform .35s ease;user-select:text;-webkit-user-select:text;touch-action:auto}
+#chat.lift{transform:translateY(calc(-1 * var(--lift,0px)))}
+#chatPill{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 12px;border:1.5px solid #5a3a1a;border-radius:22px;background:radial-gradient(ellipse at 40% 30%,#f6ead0,#e2c993 70%,#c9a46a);box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 0 8px rgba(120,80,30,.35);font:italic 17px/1 "IM Fell English",Georgia,serif;color:#3b2611;cursor:pointer;position:relative}
+#chatPill svg{width:22px;height:22px}
+#chatPill:hover{filter:brightness(1.05)}#chatPill:focus-visible{outline:2px solid #f3d27a;outline-offset:2px}
+#chat.open #chatPill{display:none}
+#chatBadge{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#8b2a1d;color:#fbe9d0;font:600 12px/22px Cinzel,Georgia,serif;text-align:center;border:1.5px solid #3a0d07}
+#chatBox{position:relative;width:min(340px,calc(100vw - 24px));display:none;filter:drop-shadow(0 12px 20px rgba(0,0,0,.6))}
+#chatBox.on{display:block}
+#cBg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#cIn{position:relative;padding:24px 30px 18px 34px;color:#2e1f10}
+#cHead{display:flex;align-items:center;margin-bottom:4px}
+#cHead h3{flex:1;margin:0;font:600 18px/1.1 Cinzel,Georgia,serif;letter-spacing:.06em;color:#3b2611}
+#chatX{width:36px;height:36px;border:0;background:none;font:24px/1 Georgia,serif;color:#5a3a1a;cursor:pointer}
+#cList{list-style:none;margin:0;padding:2px 2px 0;height:min(36vh,300px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9a7a4c transparent}
+#cList li{padding:6px 0;border-bottom:1px solid rgba(90,62,31,.2);font:16px/1.35 "IM Fell English",Georgia,serif;overflow-wrap:anywhere}
+#cList li:last-child{border-bottom:0}
+#cList b{font:600 13px/1 Cinzel,Georgia,serif;letter-spacing:.03em;color:#6e1f14;margin-right:6px}
+#cList li.me b{color:#2f4a26}
+#cList time{font-size:12px;color:#7a5a34}
+#cList span{display:block;margin-top:2px}
+#cList .empty{font-style:italic;color:#6a4a26;text-align:center;border:0;padding-top:30px}
+#cForm{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:8px}
+#cName{flex:1 1 100%;height:36px;background:rgba(255,248,226,.5);border:0;border-bottom:1.5px solid #8b2a1d;padding:6px 8px;font:600 15px Cinzel,Georgia,serif;color:#2e1f10}
+#cText{flex:1;min-width:0;resize:none;height:40px;max-height:84px;background:rgba(255,248,226,.35);border:0;border-bottom:1.5px solid #6b4a24;border-radius:3px 3px 0 0;padding:9px 8px 6px;font:16px/1.3 "IM Fell English",Georgia,serif;color:#2e1f10}
+#cText::placeholder{color:#8a6a40;font-style:italic}#cText:focus,#cName:focus{outline:none;background:rgba(255,248,226,.6)}
+#cSend{flex:none;width:42px;height:42px;border:0;padding:0;background:none;cursor:pointer}#cSend svg{width:42px;height:42px;overflow:visible}#cSend:disabled{opacity:.45}
+#cMsg{margin:6px 0 0;font-size:13px;font-style:italic;color:#7a3a20}#cMsg:empty{display:none}
+#toasts{display:flex;flex-direction:column;align-items:flex-start;gap:6px;pointer-events:none}
+.toast{pointer-events:auto;max-width:min(300px,calc(100vw - 100px));text-align:left;border:1.5px solid #5a3a1a;border-radius:4px 14px 14px 14px;padding:8px 12px;background:radial-gradient(ellipse at 30% 20%,#f8eed6,#e7d2a4 80%);box-shadow:0 8px 16px rgba(0,0,0,.5);font:15px/1.3 "IM Fell English",Georgia,serif;color:#2e1f10;cursor:pointer;opacity:0;transform:translateY(10px) scale(.96);transition:opacity .35s ease,transform .35s ease}
+.toast.in{opacity:1;transform:none}
+.toast b{display:block;font:600 12px/1.2 Cinzel,Georgia,serif;color:#6e1f14;letter-spacing:.03em;margin-bottom:2px}
+@media(prefers-reduced-motion:reduce){.toast,#chat{transition:none}}
+
 
 
 @media(max-width:600px){.card{padding:10px 14px 9px}.card p{font-size:13px}.ct{font-size:18px}.oc{font-size:17px}.sea{font-size:13px}}
@@ -159,6 +194,10 @@ body{background:radial-gradient(ellipse at 50% 45%,#121a2c 0%,#080c16 60%,#03050
 <div id="nBody"><ul id="nList"></ul>
 <form id="nForm" autocomplete="off"><input id="nName" hidden maxlength="30" placeholder="Your name" aria-label="Your name" autocomplete="given-name"><textarea id="nText" rows="1" maxlength="600" placeholder="Write a note for the crew…" aria-label="Your note" dir="auto"></textarea><button id="nSend" type="submit" aria-label="Add note"><svg viewBox="0 0 46 46"></svg></button></form>
 <p id="nMsg" role="status"></p></div></div></section>
+<div id="chat"><div id="toasts" aria-live="polite"></div>
+<section id="chatBox" aria-label="Crew chat"><svg id="cBg" aria-hidden="true"></svg><div id="cIn"><div id="cHead"><h3>Crew chat</h3><button id="chatX" aria-label="Close the chat">&times;</button></div>
+<ul id="cList"></ul><form id="cForm" autocomplete="off"><input id="cName" hidden maxlength="30" placeholder="Your name" aria-label="Your name"><textarea id="cText" rows="1" maxlength="500" placeholder="Type to chat…" aria-label="Message" dir="auto"></textarea><button id="cSend" type="submit" aria-label="Send"><svg viewBox="0 0 46 46"></svg></button></form><p id="cMsg" role="status"></p></div></section>
+<button id="chatPill" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c0-1.1.9-2 2-2h12c1.1 0 2 .9 2 2v8.5c0 1.1-.9 2-2 2H10l-4.5 4v-4H6c-1.1 0-2-.9-2-2Z" fill="#f4e6c2" stroke="#3b2611" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 8.5h8M8 11.5h5.5" stroke="#6e1f14" stroke-width="1.4" stroke-linecap="round"/></svg><span>Type to chat</span><b id="chatBadge" hidden></b></button></div>
 <div id="pop" hidden><button id="popx" aria-label="Close">&times;</button><div id="popt"></div></div>
 <div id="scr"><button id="scrC" aria-label="Tap to open the list of trips"></button>
 <div id="scrO" aria-hidden="true"><div id="scrSheet"><svg id="scrSvg" aria-hidden="true"></svg><div id="scrBody"><h2>Our trips</h2><p class="sub">Choose a trip to fly there.</p><ul id="scrList"></ul></div><button id="scrX" aria-label="Roll the scroll up">×</button></div><div id="scrRoll"></div></div></div>
@@ -910,26 +949,61 @@ function rollSVG(x0,x1,cy,r,ex){const C=cyl(x0,x1,cy,r,ex),id='cy'+(++_cid);retu
  <g clip-path="url(#${id})"><path d="${C.h}" stroke="${INK}" stroke-width=".6" stroke-linecap="round" fill="none" opacity=".9"/><path d="${C.c}" stroke="${INK}" stroke-width=".5" fill="none" opacity=".75"/><path d="${C.l}" stroke="${INK}" stroke-width=".45" fill="none" opacity=".5"/>
  <path d="${wob([[x0+6,cy-r*.62],[x1-2,cy-r*.62]])}" stroke="#fbf3dc" stroke-width="1.6" fill="none" opacity=".85"/></g>
  <path d="${C.out}" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/><path d="${C.out}" fill="none" stroke="${INK}" stroke-width=".6" opacity=".5" transform="translate(.6 .5)"/>${cap(x0,cy,r,C.er)}`}}
-// closed: rolled scroll lying flat, a sheet peeking out, two ties and a hanging wax seal
-function drawClosed(){sd(7);const cy=46,r=25,x0=30,x1=246;let s='';
-  // the loose sheet hanging below the roll
-  const flap=wob([[60,62],[58,78],[63,92],[72,100],[84,103]])+' '+wob([[84,103],[110,101],[140,104],[168,102],[182,96]]).replace('M','L')+' '+wob([[182,96],[188,84],[190,62]]).replace('M','L');
-  let fh='';for(let y=68;y<104;y+=1.4){const t=Math.max(0,(84-y)/16);for(let x=60+rn()*5;x<190;x+=5+rn()*10)if(rn()<t*.95+.06)fh+=`M${F(x)} ${F(y)}l${F(3+rn()*9)} ${F(.2+rn()*.4)}`}
-  for(let x=62;x<190;x+=2.2+rn()*1.5)if(rn()<.6)fh+=`M${F(x)} ${F(cy+r)}l${F(1)} ${F(3+rn()*6)}`;
-  s+=`<clipPath id="flC"><path d="${flap}Z"/></clipPath><path d="${flap}Z" fill="${PA}"/><path d="${fh}" clip-path="url(#flC)" stroke="${INK}" stroke-width=".55" fill="none" opacity=".85"/><path d="${flap}" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/><path d="${wob([[63,92],[70,95],[72,100]])}" stroke="${INK}" stroke-width=".8" fill="none"/>`;
-  const R=rollSVG(x0,x1,cy,r,[84,198,cy-10,cy+6]);s+=R.svg;
-  // ties: banded wraps following the roll
-  for(const bx of [70,206]){let t='';for(let y=cy-r+2;y<cy+r-1;y+=1.6)t+=`M${F(bx+1+5*Math.sqrt(1-((y-cy)/r)**2)*.0)} ${F(y)}l${F(5+rn())} 0`;
-    s+=`<path d="${wob(arcP(bx,cy,4,r,-Math.PI/2,Math.PI/2,10))}" fill="none" stroke="${INK}" stroke-width="1.2"/><path d="${wob(arcP(bx+6,cy,4,r,-Math.PI/2,Math.PI/2,10))}" fill="none" stroke="${INK}" stroke-width="1.2"/><path d="${t}" stroke="${INK}" stroke-width=".5" opacity=".55"/>`}
-  // cord and wax seal hanging from the right tie
-  s+=`<path d="${wob([[212,cy+r-2],[214,cy+r+8],[220,cy+r+16],[226,cy+r+20]])}" fill="none" stroke="${INK}" stroke-width="1.3"/><path d="${wob([[210,cy+r-1],[208,cy+r+10],[214,cy+r+22]])}" fill="none" stroke="${INK}" stroke-width="1.1"/>`;
-  const scx=230,scy=cy+r+22,sr=14,seal=wob(Array.from({length:23},(_,k)=>{const a=k/22*Math.PI*2,q=sr*(1+.07*Math.sin(k*2.3)+.05*Math.cos(k*4.7));return[scx+Math.cos(a)*q,scy+Math.sin(a)*q]}),1);
-  let sh='';for(let k=0;k<26;k++){const a=-.3+rn()*1.9,q=sr*(.55+rn()*.4);sh+=`M${F(scx+Math.cos(a)*q)} ${F(scy+Math.sin(a)*q)}l${F(-2-rn()*3)} ${F(1+rn()*2)}`}
-  s+=`<clipPath id="slC"><path d="${seal}"/></clipPath><path d="${seal}" fill="#8b2a1d" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/><path d="${sh}" clip-path="url(#slC)" stroke="#2a0c07" stroke-width=".7" opacity=".8"/>
-   <path d="${wob(arcP(scx,scy,8,8,0,Math.PI*2,16),1)}" fill="none" stroke="#2a0c07" stroke-width=".9"/><path d="${wob(arcP(scx-1,scy-1,10,10,3.6,4.9,6))}" fill="none" stroke="#e7b3a3" stroke-width="1" opacity=".7"/>
-   <path d="M${scx} ${scy-5}l1.6 3.4 3.4 1.6-3.4 1.6-1.6 3.4-1.6-3.4-3.4-1.6 3.4-1.6z" fill="#3a0f09"/>`;
-  s+=`<text x="141" y="${cy+4.5}" text-anchor="middle" font-family="'IM Fell English',Cinzel,Georgia,serif" font-size="16" letter-spacing="1.2" fill="#2b2116">Tap to open</text>`;
-  document.getElementById('scrC').innerHTML=`<svg viewBox="0 0 280 118">${s}</svg>`}
+// a painted scroll: turned-wood handles, aged rolled paper, a red ribbon with the wax seal pressed onto the roll itself
+function paintedRoll(x0,x1,cy,r,u,knob=true){const er=r*.34,top=cy-r,bot=cy+r;
+  const body=`M${x0} ${top}H${x1}A${er} ${r} 0 0 1 ${x1} ${bot}H${x0}A${er} ${r} 0 0 1 ${x0} ${top}Z`;
+  let rings='';for(let k=1;k<=5;k++){const f=1-k*.17;rings+=`<ellipse cx="${x0+.6*k*.35}" cy="${cy}" rx="${er*f}" ry="${r*f}" fill="none" stroke="#7a5a30" stroke-width="${k===1?1:.6}" opacity="${.75-k*.08}"/>`}
+  const kb=(x,dir)=>`<rect x="${dir<0?x-11:x}" y="${cy-3.2}" width="11" height="6.4" rx="2" fill="url(#${u}w)" stroke="#2a170a" stroke-width=".8"/>
+   <ellipse cx="${x+dir*14}" cy="${cy}" rx="5.4" ry="${r*.5}" fill="url(#${u}k)" stroke="#2a170a" stroke-width="1"/><ellipse cx="${x+dir*14}" cy="${cy}" rx="2.4" ry="${r*.24}" fill="none" stroke="#2a170a" stroke-width=".6" opacity=".6"/>
+   <ellipse cx="${x+dir*19.5}" cy="${cy}" rx="2.6" ry="${r*.28}" fill="url(#${u}k)" stroke="#2a170a" stroke-width=".9"/><circle cx="${x+dir*13}" cy="${cy-r*.22}" r="1.3" fill="#ffe1ad" opacity=".55"/>`;
+  return`<defs><linearGradient id="${u}g" x1="0" y1="${top}" x2="0" y2="${bot}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9c7a48"/><stop offset=".14" stop-color="#e6cf9e"/><stop offset=".3" stop-color="#fbf0d4"/><stop offset=".55" stop-color="#e8d2a2"/><stop offset=".82" stop-color="#b48c55"/><stop offset="1" stop-color="#6a4a24"/></linearGradient>
+   <linearGradient id="${u}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a200c"/><stop offset=".35" stop-color="#9a6230"/><stop offset=".55" stop-color="#c8894c"/><stop offset="1" stop-color="#2e180a"/></linearGradient>
+   <radialGradient id="${u}k" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#d79a5c"/><stop offset=".5" stop-color="#8a5226"/><stop offset="1" stop-color="#2e180a"/></radialGradient>
+   <radialGradient id="${u}c" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#f6e7c4"/><stop offset="1" stop-color="#c7a46c"/></radialGradient>
+   <filter id="${u}t" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .25" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .24  0 0 0 0 .1  0 0 0 -1.5 .85"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+   <clipPath id="${u}b"><path d="${body}"/></clipPath></defs>
+  ${knob?kb(x0-er,-1)+kb(x1+er,1):''}
+  <path d="${body}" fill="url(#${u}g)"/>
+  <g clip-path="url(#${u}b)"><rect x="${x0-er}" y="${top}" width="${x1-x0+2*er}" height="${2*r}" fill="#000" filter="url(#${u}t)" opacity=".5"/>
+   <path d="M${x0+8} ${cy-r*.52}H${x1-4}" stroke="#fff8e6" stroke-width="${r*.12}" stroke-linecap="round" opacity=".55"/>
+   <path d="M${x0+14} ${cy+r*.62}H${x1-10}" stroke="#5a3a18" stroke-width=".7" opacity=".35"/><path d="M${x0+30} ${cy+r*.35}H${x1-40}" stroke="#5a3a18" stroke-width=".5" opacity=".25"/></g>
+  <path d="${body}" fill="none" stroke="#3b2611" stroke-width="1.3"/>
+  <ellipse cx="${x0}" cy="${cy}" rx="${er}" ry="${r}" fill="url(#${u}c)" stroke="#3b2611" stroke-width="1.2"/>${rings}
+  <path d="M${x0+.3} ${cy-r*.1}a${er*.2} ${r*.2} 0 1 0 1 ${r*.12}" fill="none" stroke="#5a3a18" stroke-width=".8"/>`}
+function drawClosed(){const W=280,cy=40,r=20,x0=40,x1=240,u='sc';let s='';
+  // the loose sheet hanging below the roll, deckled and stained
+  const fl=`M62 ${cy+12}C90 ${cy+14} 190 ${cy+14} 218 ${cy+12}L220 ${cy+46}C214 ${cy+52} 204 ${cy+48} 196 ${cy+55}C184 ${cy+62} 170 ${cy+56} 156 ${cy+62}C140 ${cy+67} 124 ${cy+59} 108 ${cy+64}C94 ${cy+68} 82 ${cy+58} 70 ${cy+62}C64 ${cy+58} 62 ${cy+52} 60 ${cy+46}Z`;
+  s+=`<defs><radialGradient id="${u}f" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#f6e9c8"/><stop offset=".7" stop-color="#e4cb96"/><stop offset="1" stop-color="#b98f56"/></radialGradient>
+   <linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2410" stop-opacity=".55"/><stop offset=".35" stop-color="#3a2410" stop-opacity="0"/></linearGradient>
+   <filter id="${u}r" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+   <filter id="${u}m" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".04 .07" numOctaves="3" seed="12"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .12  0 0 0 -2 1.15"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+   <filter id="${u}e"><feGaussianBlur stdDeviation="3"/></filter>
+   <clipPath id="${u}fc"><path d="${fl}"/></clipPath>
+   <linearGradient id="${u}rb" x1="0" x2="1"><stop offset="0" stop-color="#4e0f09"/><stop offset=".3" stop-color="#a3281b"/><stop offset=".5" stop-color="#c63a29"/><stop offset=".75" stop-color="#8e2115"/><stop offset="1" stop-color="#4e0f09"/></linearGradient>
+   <radialGradient id="${u}wx" cx="36%" cy="30%" r="75%"><stop offset="0" stop-color="#e05a44"/><stop offset=".45" stop-color="#a8291b"/><stop offset=".85" stop-color="#6e150c"/><stop offset="1" stop-color="#4a0c06"/></radialGradient></defs>
+  <g filter="url(#${u}r)"><path d="${fl}" fill="url(#${u}f)"/></g>
+  <g clip-path="url(#${u}fc)"><rect x="55" y="${cy}" width="170" height="80" fill="#c9a66a" filter="url(#${u}m)" opacity=".6"/><path d="${fl}" fill="none" stroke="#5a3410" stroke-width="7" opacity=".5" filter="url(#${u}e)"/><rect x="55" y="${cy}" width="170" height="80" fill="url(#${u}s)"/>
+   <path d="M76 ${cy+24}H204" stroke="#6b4a24" stroke-width=".6" opacity=".35"/></g>
+  <g filter="url(#${u}r)"><path d="${fl}" fill="none" stroke="#3b2611" stroke-width="1.1" opacity=".85"/></g>
+  <text x="140" y="${cy+50}" text-anchor="middle" font-family="'IM Fell English',Georgia,serif" font-style="italic" font-size="16" letter-spacing=".6" fill="#3b2611">Tap to open</text>`;
+  s+=`<ellipse cx="140" cy="${cy+r+3}" rx="104" ry="4" fill="#1a0f05" opacity=".35" filter="url(#${u}e)"/>`;
+  s+=paintedRoll(x0,x1,cy,r,u+'R');
+  // ribbon wrapped around the middle of the roll
+  const rx0=131,rx1=149,ce=r*.16;
+  s+=`<path d="M${rx0} ${cy-r-1}Q140 ${cy-r-1-ce} ${rx1} ${cy-r-1}L${rx1} ${cy+r+1}Q140 ${cy+r+1+ce} ${rx0} ${cy+r+1}Z" fill="url(#${u}rb)" stroke="#3a0b06" stroke-width=".9"/>
+   <path d="M${rx0+3} ${cy-r+3}V${cy+r-3}M${rx1-3} ${cy-r+3}V${cy+r-3}" stroke="#f08a70" stroke-width=".6" opacity=".45"/>
+   <path d="M136 ${cy+10}L127 ${cy+30}L131 ${cy+28}L132.5 ${cy+33}L141 ${cy+13}Z" fill="url(#${u}rb)" stroke="#3a0b06" stroke-width=".8" stroke-linejoin="round"/>
+   <path d="M144 ${cy+10}L154 ${cy+29}L150 ${cy+27.5}L148.5 ${cy+32.5}L139 ${cy+13}Z" fill="url(#${u}rb)" stroke="#3a0b06" stroke-width=".8" stroke-linejoin="round"/>`;
+  // the wax seal, pressed onto the ribbon and the roll
+  let d='';const scx=140,scy=cy+1,sr=14.5;for(let k=0;k<=26;k++){const a=k/26*Math.PI*2,q=sr*(1+.06*Math.sin(k*2.3+1)+.05*Math.cos(k*4.9)+(k%7===3?.1:0));d+=(k?'L':'M')+(scx+Math.cos(a)*q).toFixed(1)+' '+(scy+Math.sin(a)*q).toFixed(1)}d+='Z';
+  let star='';for(let k=0;k<8;k++){const a=k/8*Math.PI*2-Math.PI/2,R=k%2?3.6:7.4;star+=`M${scx} ${scy}L${(scx+Math.cos(a-.22)*2).toFixed(1)} ${(scy+Math.sin(a-.22)*2).toFixed(1)}L${(scx+Math.cos(a)*R).toFixed(1)} ${(scy+Math.sin(a)*R).toFixed(1)}L${(scx+Math.cos(a+.22)*2).toFixed(1)} ${(scy+Math.sin(a+.22)*2).toFixed(1)}Z`}
+  s+=`<ellipse cx="${scx+1.5}" cy="${scy+3}" rx="${sr+1}" ry="${sr*.95}" fill="#1a0604" opacity=".45" filter="url(#${u}e)"/>
+   <path d="${d}" fill="url(#${u}wx)" stroke="#3a0805" stroke-width="1"/>
+   <circle cx="${scx}" cy="${scy}" r="10" fill="none" stroke="#4a0c06" stroke-width="1.6" opacity=".8"/><circle cx="${scx-.5}" cy="${scy-.5}" r="10" fill="none" stroke="#f0907a" stroke-width=".6" opacity=".45"/>
+   <path d="${star}" fill="#5e1209" opacity=".9"/><path d="${star}" fill="none" stroke="#e0705a" stroke-width=".35" opacity=".5" transform="translate(-.4 -.4)"/>
+   <path d="M${scx-11} ${scy-6}A12.5 12.5 0 0 1 ${scx-3} ${scy-12.5}" fill="none" stroke="#ffc2b0" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>`;
+  document.getElementById('scrC').innerHTML=`<svg viewBox="0 0 ${W} 112">${s}</svg>`}
+
 drawClosed();
 
 // open: a tall sheet with its top edge curled and a roller at the bottom
@@ -948,7 +1022,7 @@ function drawOpen(){const W=SO.offsetWidth,H=SH.offsetHeight;if(!W||!H)return;co
    <path d="M8 26C8 16 12 11 20 10C30 9 36 16 34 26C32 34 22 36 18 30C14 24 20 18 25 21C29 24 26 28 23 27" fill="${PL}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>
    <path d="M8 26C9 34 16 40 26 38" fill="none" stroke="${INK}" stroke-width="1.1"/>
    <path d="M30 13C40 11 ${W*.4} 10 ${W*.55} 12" fill="none" stroke="${INK}" stroke-width=".6" opacity=".6"/>`;
-  sd(11);RL.innerHTML=`<svg viewBox="0 0 ${W} 44">${rollSVG(16,W-10,23,14).svg}</svg>`;
+  RL.innerHTML=`<svg viewBox="0 0 ${W} 44">${paintedRoll(30,W-22,23,14,'ro')}</svg>`;
   RL.style.transform=`translateY(${SCR.classList.contains('open')?H-44:-30}px)`}
 const SCR=document.getElementById('scr'),SO=document.getElementById('scrO'),SH=document.getElementById('scrSheet'),SVG=document.getElementById('scrSvg'),RL=document.getElementById('scrRoll'),LST=document.getElementById('scrList'),BC=document.getElementById('scrC');
 const clean=t=>t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim();
@@ -1750,23 +1824,23 @@ const nEsc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const nTime=ms=>{try{return new Date(ms).toLocaleString(undefined,{month:'short',day:'numeric',year:new Date(ms).getFullYear()===new Date().getFullYear()?undefined:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return''}};
 
 // the parchment itself: deckled, stained, darkened at the edges, wound on two wooden rollers with brass finials
-function drawParchment(){const W=NE.box.offsetWidth,H=NE.box.offsetHeight;if(!W||!H)return;
-  const rw=Math.min(30,Math.max(22,W*.045)),x0=rw*.55,x1=W-rw*.55,y0=4,y1=H-4;
+function drawParchment(B=B,G=G,id='np',rollers=true){const W=B.offsetWidth,H=B.offsetHeight;if(!W||!H)return;
+  const rw=rollers?Math.min(30,Math.max(22,W*.045)):10,x0=rw*.55,x1=W-rw*.55,y0=4,y1=H-4;
   // ragged sheet outline (slightly wavy top and bottom, tucked into the rollers at the sides)
   let s=7;const r=()=>(s=s*16807%2147483647)/2147483647,P=[];
   const n=Math.max(18,Math.round(W/26));
   for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n;P.push([x,y0+2+Math.sin(k*.9)*1.6+(r()-.5)*2.4])}
   for(let k=n;k>=0;k--){const x=x0+(x1-x0)*k/n;P.push([x,y1-2+Math.sin(k*1.3+1)*1.8+(r()-.5)*2.6])}
   const d='M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';
-  const id='np';
+  
   // corner flourishes, drawn in faded ink
   const fl=(x,y,sx,sy)=>`<g transform="translate(${x} ${y}) scale(${sx} ${sy})" fill="none" stroke="#5a3a1a" stroke-linecap="round" opacity=".55"><path d="M0 26C0 10 10 0 26 0" stroke-width="1.3"/><path d="M6 30C6 16 16 6 30 6" stroke-width=".8"/><path d="M26 0c6 0 10 4 8 9-2 4-7 3-7-1 0-3 3-3 4-1" stroke-width="1.1"/><path d="M0 26c0 6 4 10 9 8 4-2 3-7-1-7-3 0-3 3-1 4" stroke-width="1.1"/><circle cx="12" cy="12" r="1.6" fill="#5a3a1a" stroke="none"/></g>`;
   const ix0=x0+rw*.9,ix1=x1-rw*.9,iy0=y0+12,iy1=y1-11;
   const roller=(cx)=>{const top=-6,bot=H+6;return`<rect x="${cx-rw/2}" y="${top}" width="${rw}" height="${bot-top}" rx="${rw*.3}" fill="url(#${id}w)" stroke="#2a170a" stroke-width="1.2"/>
     <path d="M${cx-rw*.18} ${top+8}V${bot-8}" stroke="#e8b878" stroke-width="1.2" opacity=".35"/>
     ${[top,bot].map(y=>`<ellipse cx="${cx}" cy="${y}" rx="${rw*.62}" ry="${rw*.26}" fill="url(#${id}b)" stroke="#3a2408" stroke-width="1"/><path d="M${cx-rw*.36} ${y+(y<0?-rw*.04:rw*.04)}a${rw*.36} ${rw*.12} 0 0 0 ${rw*.72} 0" fill="none" stroke="#fff3c4" stroke-width="1" opacity=".5"/><circle cx="${cx}" cy="${y+(y<0?-rw*.34:rw*.34)}" r="${rw*.28}" fill="url(#${id}b)" stroke="#3a2408" stroke-width="1"/><circle cx="${cx-rw*.08}" cy="${y+(y<0?-rw*.42:rw*.26)}" r="${rw*.08}" fill="#fff6d0" opacity=".7"/>`).join('')}`};
-  NE.bg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  NE.bg.innerHTML=`<defs>
+  G.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  G.innerHTML=`<defs>
    <radialGradient id="${id}g" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#f4e6c2"/><stop offset=".55" stop-color="#ead6a6"/><stop offset=".85" stop-color="#d7b77d"/><stop offset="1" stop-color="#bf9558"/></radialGradient>
    <linearGradient id="${id}c" x1="0" x2="1"><stop offset="0" stop-color="#5a3512" stop-opacity=".55"/><stop offset=".07" stop-color="#5a3512" stop-opacity="0"/><stop offset=".93" stop-color="#5a3512" stop-opacity="0"/><stop offset="1" stop-color="#5a3512" stop-opacity=".55"/></linearGradient>
    <linearGradient id="${id}w" x1="0" x2="1"><stop offset="0" stop-color="#2c1709"/><stop offset=".25" stop-color="#7a4a22"/><stop offset=".42" stop-color="#b98149"/><stop offset=".6" stop-color="#7d4b22"/><stop offset="1" stop-color="#26130a"/></linearGradient>
@@ -1789,7 +1863,7 @@ function drawParchment(){const W=NE.box.offsetWidth,H=NE.box.offsetHeight;if(!W|
    ${fl(ix0+7,iy0+7,1,1)}${fl(ix1-7,iy0+7,-1,1)}${fl(ix0+7,iy1-7,1,-1)}${fl(ix1-7,iy1-7,-1,-1)}
   </g>
   <g filter="url(#${id}r)"><path d="${d}" fill="none" stroke="#3a2210" stroke-width="1.3" opacity=".8"/></g>
-  ${roller(rw*.55)}${roller(W-rw*.55)}`}
+  ${rollers?roller(rw*.55)+roller(W-rw*.55):''}`}
 
 // the Done seal: an empty inked ring, or a pressed red wax seal with a tick
 function sealSVG(on){let s=3,d='';const r=()=>(s=s*16807%2147483647)/2147483647;for(let k=0;k<=22;k++){const a=k/22*Math.PI*2,q=15*(1+.07*Math.sin(k*2.3)+.05*Math.cos(k*4.7));d+=(k?'L':'M')+(20+Math.cos(a)*q).toFixed(1)+' '+(20+Math.sin(a)*q).toFixed(1)}d+='Z';
@@ -1839,10 +1913,10 @@ document.getElementById('scrList').addEventListener('click',e=>{const b=e.target
 NE.done.querySelector('svg').innerHTML=sealSVG(false);
 
 // connect to the shared database (Firebase: anonymous sign-in, each person picks their name once)
-window.needName=()=>{let n='';try{n=localStorage.getItem('tripName')||''}catch(e){}if(n)return false;
-  const box=document.getElementById('nName');if(box.hidden){box.hidden=false;box.focus();setMsg('First, what should we call you?');return true}
-  const v=box.value.trim().slice(0,30);if(!v){box.focus();setMsg('Type your name first.');return true}
-  try{localStorage.setItem('tripName',v)}catch(e){}NT.myName=v;NT.names[NT.me]=v;box.hidden=true;setMsg('');return false};
+window.needName=(id='nName',say=setMsg)=>{let n='';try{n=localStorage.getItem('tripName')||''}catch(e){}if(n)return false;
+  const box=document.getElementById(id);if(box.hidden){box.hidden=false;box.focus();say('First, what should we call you?');return true}
+  const v=box.value.trim().slice(0,30);if(!v){box.focus();say('Type your name first.');return true}
+  try{localStorage.setItem('tripName',v)}catch(e){}NT.myName=v;NT.names[NT.me]=v;box.hidden=true;say('');return false};
 (async()=>{const CFG=window.FIREBASE_CONFIG;if(!CFG||!window.firebase){NT.ready=true;renderNotes();return}
   const fail=setTimeout(()=>{NT.ready=true;if(!NT.db)renderNotes()},12000);
   try{firebase.initializeApp(CFG);const auth=firebase.auth();await auth.signInAnonymously();NT.me=auth.currentUser.uid;
@@ -1851,7 +1925,7 @@ window.needName=()=>{let n='';try{n=localStorage.getItem('tripName')||''}catch(e
     const learn=sn=>{for(const d of sn.docs){const v=d.data()||{};if(v.by&&v.name)NT.names[v.by]=String(v.name)}};
     NT.db={collection:c=>({onSnapshot:(f,e)=>fdb.collection(c).onSnapshot(sn=>{learn(sn);f(sn)},e),add:o=>fdb.collection(c).add(Object.assign({},o,{name:nm()}))}),
       doc:p=>({set:o=>fdb.doc(p).set(Object.assign({},o,{name:nm()})),delete:()=>fdb.doc(p).delete()})};
-    const db=NT.db;
+    const db=NT.db;(NT.readyCbs||[]).forEach(f=>f(db));
     db.collection('notes').onSnapshot(sn=>{clearTimeout(fail);NT.ready=true;NT.notes=sn.docs.map(d=>{const v=d.data()||{};return{id:d.id,trip:+v.trip,text:String(v.text||''),by:String(v.by||''),at:+v.at||0}});renderNotes()},err=>{NT.ready=true;setMsg('The notes could not load right now.')});
     db.collection('trips').onSnapshot(sn=>{const D={};for(const d of sn.docs){const v=d.data()||{};D[+d.id.slice(1)]={done:!!v.done,by:String(v.by||''),at:+v.at||0}}NT.done=D;renderDone()},()=>{});
   }catch(e){clearTimeout(fail);NT.ready=true;console.error(e);setMsg('The notes could not connect.');renderNotes()}})();
