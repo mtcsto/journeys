@@ -140,6 +140,66 @@ body{background:radial-gradient(ellipse at 50% 45%,#121a2c 0%,#080c16 60%,#03050
 #scrList .ck:focus-visible{outline:2px solid #8b2a1d;outline-offset:-4px;border-radius:6px}
 @media(max-width:600px){#nList li{font-size:16px}#nIn{padding:22px 38px 18px}}
 @media(prefers-reduced-motion:reduce){#notes,#nBody,#scr{transition:none}}
+
+/* the trip book: a second page panned in from the right */
+#world{position:fixed;inset:0;transition:transform .75s cubic-bezier(.65,0,.35,1)}
+#book{position:fixed;inset:0;z-index:8;transform:translateX(100%);transition:transform .75s cubic-bezier(.65,0,.35,1);background:#1a120a;overflow:hidden;user-select:text;-webkit-user-select:text;touch-action:auto}
+body.onbook #world{transform:translateX(-100%)}body.onbook #book{transform:none}
+#bBg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#bWrap{position:relative;height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 18px) max(28px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 18px) max(28px,env(safe-area-inset-left,0px));color:#2e1f10}
+#bHead{display:flex;align-items:center;gap:16px;min-height:64px}
+#bHead h1{flex:1;margin:0 0 0 -8px;text-align:center;font:600 clamp(24px,5.5vw,44px)/1.05 Cinzel,Georgia,serif;letter-spacing:.06em;color:#3b2611;padding-right:clamp(0px,10vw,140px)}
+#handGo,#handBack{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:italic 15px/1.1 "IM Fell English",Georgia,serif;color:#f4e6c2;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8);-webkit-tap-highlight-color:transparent}
+#handGo{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));z-index:5;transition:opacity .35s}
+#handGo svg,#handBack svg{width:clamp(76px,16vw,104px);height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));transition:transform .2s}
+#handGo:hover svg{transform:translateX(4px)}#handBack:hover svg{transform:scaleX(-1) translateX(4px)}
+#handBack{color:#3b2611;text-shadow:none;flex:none}#handBack svg{transform:scaleX(-1);filter:drop-shadow(0 3px 3px rgba(60,30,10,.35))}
+#handGo:focus-visible,#handBack:focus-visible{outline:2px solid #f3d27a;outline-offset:4px;border-radius:8px}
+#scr.away~#handGo,#world:has(#scr.away) #handGo{opacity:0;pointer-events:none}
+#bGrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:14px}
+#bNav{min-height:0;display:flex;flex-direction:column;border-right:1.5px solid rgba(90,58,26,.35);padding-right:clamp(12px,2vw,28px)}
+#bList{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;min-height:0;scrollbar-width:thin;scrollbar-color:#9a7a4c transparent}
+#bList li{display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(90,58,26,.25);padding:6px 0}
+#bList li.sel .bti{background:rgba(139,42,29,.1);border-radius:6px}
+.bck{flex:none;width:52px;height:52px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.bck svg{width:42px;height:42px;overflow:visible}.bck.big{width:64px;height:64px}.bck.big svg{width:54px;height:54px}
+.bck:focus-visible,.bti:focus-visible{outline:2px solid #8b2a1d;border-radius:6px}
+.bti{flex:1;min-width:0;text-align:left;background:none;border:0;padding:8px 8px;cursor:pointer;color:#2e1f10}
+.bt{display:block;font:19px/1.2 "IM Fell English",Georgia,serif}.bp{display:block;font:italic 14px/1.3 "IM Fell English",Georgia,serif;color:#6a4a26;margin-top:2px}
+#bList li.done .bt{text-decoration:line-through;text-decoration-color:rgba(139,42,29,.75);text-decoration-thickness:1.5px;color:#5a4226}
+.bbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:1.5px solid #5a3a1a;border-radius:4px;background:linear-gradient(#f6ead0,#e0c68f);box-shadow:inset 0 0 6px rgba(120,80,30,.35),0 2px 4px rgba(60,30,10,.3);font:600 15px/1 Cinzel,Georgia,serif;letter-spacing:.04em;color:#3b2611;cursor:pointer}
+.bbtn:hover{filter:brightness(1.05)}.bbtn.ghost{background:none;box-shadow:none}
+.bbtn.add{margin-top:12px}.bbtn.add span{font-size:22px;color:#8b2a1d}
+.blink{background:none;border:0;padding:6px 0;font:italic 16px "IM Fell English",Georgia,serif;color:#7a2a18;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+#bDetailWrap{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#9a7a4c transparent;padding-right:6px}
+#bListBack{display:none}
+#bDetail h2{margin:0;font:600 clamp(24px,4vw,36px)/1.1 Cinzel,Georgia,serif;color:#3b2611}
+#bDetail h3{margin:22px 0 10px;font:600 18px Cinzel,Georgia,serif;letter-spacing:.05em;color:#3b2611}
+.bsub{margin:4px 0 0;font:italic 17px "IM Fell English",Georgia,serif;color:#6a4a26}.bsub em{color:#8b2a1d}
+.dh{display:flex;align-items:center;gap:14px}
+.orn{text-align:center;font-size:24px;color:#8a6030;margin:10px 0;letter-spacing:1em}
+#bDesc p{margin:0 0 4px;font:19px/1.55 "IM Fell English",Georgia,serif;max-width:62ch}
+#bDesc textarea,#bNew input,#bNew textarea{width:100%;background:rgba(255,248,226,.45);border:0;border-bottom:1.5px solid #6b4a24;border-radius:3px 3px 0 0;padding:9px 10px;font:18px/1.4 "IM Fell English",Georgia,serif;color:#2e1f10;resize:vertical}
+#bNew label{display:block;margin:14px 0 0;font:600 14px Cinzel,Georgia,serif;letter-spacing:.04em;color:#5a3a1a}
+#bNew input,#bNew textarea{margin-top:6px}
+.brow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.pg figure{margin:0;background:#f7eed8;padding:6px 6px 4px;box-shadow:0 3px 8px rgba(60,30,10,.35);transform:rotate(-1deg)}.pg figure:nth-child(2n){transform:rotate(1.2deg)}
+.pv{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}.pv img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.pg figcaption{font:italic 13px "IM Fell English",Georgia,serif;color:#6a4a26;padding-top:3px;display:flex;justify-content:space-between}
+.pdel{border:0;background:none;color:#8a6a40;font:16px Georgia;cursor:pointer;padding:0 2px}
+.padd{aspect-ratio:1;border:2px dashed #8a6a40;border-radius:6px;background:rgba(255,248,226,.3);font:italic 16px "IM Fell English",Georgia,serif;color:#5a3a1a;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.padd span{font:32px/1 Cinzel,Georgia,serif;color:#8b2a1d}
+.bby{margin-top:18px;font:italic 14px "IM Fell English",Georgia,serif;color:#6a4a26}
+#bName{align-self:center;margin-top:8px;width:min(260px,80vw);background:rgba(255,248,226,.6);border:0;border-bottom:1.5px solid #8b2a1d;padding:8px;font:600 15px Cinzel,Georgia,serif}
+#bMsg{margin:6px 0 0;text-align:center;font:italic 15px "IM Fell English",Georgia,serif;color:#7a3a20}#bMsg:empty{display:none}
+#lightbox{position:fixed;inset:0;z-index:20;background:rgba(10,6,2,.88);display:grid;place-items:center;padding:20px;cursor:zoom-out}
+#lightbox img{max-width:100%;max-height:100%;box-shadow:0 10px 40px #000;border:8px solid #f7eed8}
+#pickBar{position:fixed;top:calc(env(safe-area-inset-top,0px) + 90px);left:50%;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;background:radial-gradient(ellipse at 40% 30%,#f6ead0,#e2c993);border:1.5px solid #5a3a1a;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.55);font:italic 17px "IM Fell English",Georgia,serif;color:#3b2611;max-width:calc(100vw - 32px)}
+#pickX{border:0;background:none;font:22px Georgia;color:#5a3a1a;cursor:pointer;width:36px;height:36px}
+@media(max-width:760px){#bGrid{grid-template-columns:minmax(0,1fr)}#bNav{border-right:0;padding-right:0}#bDetailWrap{display:none}
+ #book.showd #bNav{display:none}#book.showd #bDetailWrap{display:block}#bListBack{display:inline-block;margin-bottom:8px}#bHead h1{padding-right:0;font-size:clamp(22px,6.5vw,30px)}#bWrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}}
+@media(prefers-reduced-motion:reduce){#world,#book{transition:none}}
 /* crew chat, bottom-left */
 #chat{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:7;display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:calc(100vw - 90px);transition:transform .35s ease;user-select:text;-webkit-user-select:text;touch-action:auto}
 #chat.lift{transform:translateY(calc(-1 * var(--lift,0px)))}
@@ -194,6 +254,15 @@ body{background:radial-gradient(ellipse at 50% 45%,#121a2c 0%,#080c16 60%,#03050
 <div id="nBody"><ul id="nList"></ul>
 <form id="nForm" autocomplete="off"><input id="nName" hidden maxlength="30" placeholder="Your name" aria-label="Your name" autocomplete="given-name"><textarea id="nText" rows="1" maxlength="600" placeholder="Write a note for the crew…" aria-label="Your note" dir="auto"></textarea><button id="nSend" type="submit" aria-label="Add note"><svg viewBox="0 0 46 46"></svg></button></form>
 <p id="nMsg" role="status"></p></div></div></section>
+<button id="handGo" aria-label="Open the trip book"></button>
+<div id="pickBar" hidden><span id="pickText"></span><button id="pickX" aria-label="Cancel">&times;</button></div>
+<section id="book" aria-label="The book of journeys" aria-hidden="true"><svg id="bBg" aria-hidden="true"></svg>
+<div id="bWrap"><header id="bHead"><button id="handBack" aria-label="Back to the globe"></button><h1>The Book of Journeys</h1></header>
+<div id="bGrid"><nav id="bNav" aria-label="Trips"><ul id="bList"></ul><button id="bAdd" class="bbtn add"><span>+</span> Add a new trip</button></nav>
+<article id="bDetailWrap"><button id="bListBack" class="blink">&lsaquo; All trips</button><div id="bDetail"></div></article></div>
+<input id="bName" hidden maxlength="30" placeholder="Your name" aria-label="Your name"><p id="bMsg" role="status"></p></div>
+<input type="file" id="bFile" accept="image/*" multiple hidden></section>
+<div id="lightbox" hidden><img id="lbImg" alt="Picture from the trip book"></div>
 <div id="chat"><div id="toasts" aria-live="polite"></div>
 <section id="chatBox" aria-label="Crew chat"><svg id="cBg" aria-hidden="true"></svg><div id="cIn"><div id="cHead"><h3>Crew chat</h3><button id="chatX" aria-label="Close the chat">&times;</button></div>
 <ul id="cList"></ul><form id="cForm" autocomplete="off"><input id="cName" hidden maxlength="30" placeholder="Your name" aria-label="Your name"><textarea id="cText" rows="1" maxlength="500" placeholder="Type to chat…" aria-label="Message" dir="auto"></textarea><button id="cSend" type="submit" aria-label="Send"><svg viewBox="0 0 46 46"></svg></button></form><p id="cMsg" role="status"></p></div></section>
@@ -1039,6 +1108,27 @@ LST.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
   fly={t0:performance.now(),d:1200+Math.min(1400,far*9),a0:alt,a1,b:Math.max(0,Math.min(1.6,far/70)-Math.max(0,alt-a1)*.5),la0:lat,la1:T.la,lo0:lon,dl,
     cb:()=>{if(i<=4){dirty=true;return}openPin=i;setPop(T);POP.hidden=false;pins.forEach((q,k)=>q.el.classList.toggle('on',k===i));dirty=true}}});
 addEventListener('resize',drawOpen);
+}
+// bridge for the trip book: fly somewhere, banners for trips the crew adds, and tapping the globe to place one
+{const XP={};let down=null;
+ICO.custom=`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#ecdcb4" stroke="#3a2614" stroke-width="1.3"/><path d="M12 3.5l2 8.5-2 8.5-2-8.5Z" fill="#8b2a1d" stroke="#3a2614" stroke-width=".8" stroke-linejoin="round"/><path d="M3.5 12l8.5-2 8.5 2-8.5 2Z" fill="#c9a25a" stroke="#3a2614" stroke-width=".8" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.4" fill="#3a2614"/></svg>`;
+window.GLOBE={flyTo(la,lo){const a1=0.9,dl=((lo-lon+540)%360)-180,far=Math.hypot(dl*Math.cos(lat*D),la-lat);spin=false;vlon=vlat=0;
+    fly={t0:performance.now(),d:1200+Math.min(1400,far*9),a0:alt,a1,b:Math.max(0,Math.min(1.6,far/70)-Math.max(0,alt-a1)*.5),la0:lat,la1:la,lo0:lon,dl,cb:()=>{dirty=true}}},
+  syncPins(list){const keep=new Set(list.map(t=>t.key));
+    for(const k of Object.keys(XP))if(!keep.has(k)){const P=XP[k];P.el.remove();const i=pins.indexOf(P);if(i>=0)pins.splice(i,1);delete XP[k]}
+    for(const t of list){let P=XP[t.key];if(!P){const b=document.createElement('button');b.className='pin';
+      b.innerHTML=pins[0].el.innerHTML.replace(/pg0/g,'pg'+t.key).replace(/<g transform="translate\(13\.4 16\.9\) scale\(\.55\)">[\s\S]*<\/g><\/g><\/svg>$/,'<g transform="translate(13.4 16.9) scale(.55)">'+ICO.custom.replace(/^<svg viewBox="0 0 24 24">|<\/svg>$/g,'')+'</g></g></svg>');
+      b.addEventListener('pointerdown',e=>e.stopPropagation());
+      P={el:b,sc:null,p:xyz(t.la,t.lo),x:0,y:0,vis:false,T:{t:t.title,sc:'custom'}};
+      b.addEventListener('click',e=>{e.stopPropagation();const i=pins.indexOf(P);openPin=openPin===i?null:i;setPop(P.T);POP.hidden=openPin==null;pins.forEach((q,k)=>q.el.classList.toggle('on',k===openPin));dirty=true});
+      PW.appendChild(b);pins.push(P);XP[t.key]=P}
+     P.T.t=t.title;P.el.setAttribute('aria-label',t.title);P.p=xyz(t.la,t.lo)}
+    dirty=true}};
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+cv.addEventListener('click',e=>{if(!window.isPicking||!isPicking()||!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>8)return;
+  const r=cv.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1),cam);
+  const hit=new THREE.Vector3();if(!rc.ray.intersectSphere(new THREE.Sphere(new THREE.Vector3(),1),hit))return;
+  window.dispatchEvent(new CustomEvent('globepick',{detail:{la:Math.asin(Math.max(-1,Math.min(1,hit.y)))/D,lo:Math.atan2(-hit.z,hit.x)/D}}))});
 }
 
 // ---- Everest portal: a local cloud bank sits over the trek; zooming in parts it to reveal a window into the mountain ----
@@ -1906,7 +1996,7 @@ NE.form.addEventListener('submit',async e=>{e.preventDefault();const text=NE.tex
   catch(err){setMsg(err&&err.code==='not_granted'?'You can read the notes. Ask Matan for edit access to add yours.':'That note did not save. Try again.')}finally{NE.send.disabled=false}});
 NE.list.addEventListener('click',async e=>{const b=e.target.closest('.del');if(!b||!NT.db)return;b.disabled=true;try{await NT.db.doc('notes/'+b.dataset.id).delete()}catch(err){b.disabled=false;setMsg('Could not delete that note.')}});
 async function toggleDone(ti){if(!NT.db||!NT.me){setMsg('Sign in to Claude to tick off trips.');return}if(window.needName&&needName())return;
-  const on=!(NT.done[ti]&&NT.done[ti].done),prev=NT.done[ti];NT.done[ti]={done:on,by:NT.me,at:Date.now()};renderDone();
+  const on=!(NT.done[ti]&&NT.done[ti].done),prev=NT.done[ti];NT.done[ti]=NT.done['t'+ti]={done:on,by:NT.me,at:Date.now()};renderDone();
   try{await NT.db.doc('trips/t'+ti).set({done:on,by:NT.me,at:Date.now()})}catch(err){NT.done[ti]=prev;renderDone();setMsg(err&&err.code==='not_granted'?'Ask Matan for edit access to tick off trips.':'That did not save. Try again.')}}
 NE.done.onclick=()=>toggleDone(NT.ti);
 document.getElementById('scrList').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;e.stopPropagation();toggleDone(+b.dataset.c)},true);
@@ -1965,6 +2055,112 @@ const hook=db=>{db.collection('chat').onSnapshot(sn=>{
   seen=new Set(all.map(m=>m.id));msgs=all;render()},()=>setMsg('The chat could not load right now.'))};if(NT.db)hook(NT.db);else(NT.readyCbs=NT.readyCbs||[]).push(hook);
 C.send.innerHTML=NE.send.innerHTML.replace(/nqg/g,'cqg');
 render();
+})();
+
+// an engraved pointing hand (manicule), drawn for the page: cuff, back of the hand, pointing finger, curled fingers, hatching
+function handSVG(u){return`<svg viewBox="0 0 150 74" aria-hidden="true"><defs>
+ <clipPath id="${u}h"><path d="M34 19C46 14 60 11 72 13C80 14 88 16 98 18L132 19.5C140 20 145 24 144 29C143 34 137 35.5 130 35.5L96 36C99 39 99 44 95 46.5C99 49 99 55 94 57C97 60 95 66 89 67C80 68 66 68 56 66C47 64 40 62 34 58Z"/></clipPath>
+ <clipPath id="${u}c"><path d="M8 12C14 10 28 10 34 12C36 27 36 47 34 61C27 63 14 63 8 61C6 46 6 27 8 12Z"/></clipPath></defs>
+ <g fill="none" stroke="#2b2116" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M34 19C46 14 60 11 72 13C80 14 88 16 98 18L132 19.5C140 20 145 24 144 29C143 34 137 35.5 130 35.5L96 36C99 39 99 44 95 46.5C99 49 99 55 94 57C97 60 95 66 89 67C80 68 66 68 56 66C47 64 40 62 34 58Z" fill="#f4ead2" stroke-width="2.6"/>
+ <g clip-path="url(#${u}h)" stroke-width=".9" opacity=".75">${Array.from({length:22},(_,k)=>`<path d="M${36+k*5} 70L${50+k*5} 46"/>`).join('')}${Array.from({length:16},(_,k)=>`<path d="M${98+k*3} 36L${103+k*3} 29"/>`).join('')}</g>
+ <rect x="30" y="8" width="120" height="16" fill="#f4ead2" stroke="none" clip-path="url(#${u}h)" opacity=".0"/>
+ <path d="M60 22C68 18 80 18 88 24C92 27 91 32 86 33C80 34 72 31 64 31" fill="#f4ead2" stroke-width="2.2"/>
+ <path d="M66 24C72 22 80 23 84 26" stroke-width=".8" opacity=".7"/>
+ <path d="M96 36C88 37 80 37 74 35" stroke-width="2"/>
+ <path d="M95 46.5C88 47.5 80 47 74 45.5M94 57C86 58 78 57.5 72 56" stroke-width="2"/>
+ <path d="M76 38C79 40 79 43 76 45M76 48.5C79 50.5 79 53.5 76 55.5M74 59C77 61 77 64 74 66" stroke-width=".9" opacity=".7"/>
+ <path d="M110 22.5C114 24 114 31 110 33M124 21.5C127 23 127 31 124 33.5" stroke-width=".9" opacity=".6"/>
+ <path d="M136 23.5C139 25 139 31 136 33" stroke-width="1.1"/>
+ <path d="M8 12C14 10 28 10 34 12C36 27 36 47 34 61C27 63 14 63 8 61C6 46 6 27 8 12Z" fill="#efe3c4" stroke-width="2.6"/>
+ <g clip-path="url(#${u}c)" stroke-width=".9" opacity=".8">${Array.from({length:12},(_,k)=>`<path d="M${9+k*2.3} 12V62"/>`).join('')}</g>
+ <path d="M28 12.5C30 27 30 47 28 61.5" stroke-width="1.6"/>
+ </g></svg>`}
+
+{const w=document.createElement('div');w.id='world';const keep=new Set(['book','chat','lightbox','pickBar']);[...document.body.children].filter(e=>e.tagName!=='SCRIPT'&&!keep.has(e.id)).forEach(e=>w.appendChild(e));document.body.insertBefore(w,document.body.firstChild)}
+// ---- the Book of Journeys: a second page, panned in from the right ----
+(()=>{const $=id=>document.getElementById(id);
+const INFO=[
+ {place:'Khumbu, Nepal',desc:'A high loop through the Khumbu crossing three passes over 5,300 m: Kongma La, Cho La and Renjo La. Everest Base Camp, Kala Patthar and the turquoise Gokyo lakes along the way, sleeping in teahouses. Usually about 18 to 21 days.'},
+ {place:'Ha Giang, Vietnam',desc:'A motorbike loop through Vietnam\'s far north: limestone karst, rice terraces, hill-tribe markets and the Ma Pi Leng Pass high above the Nho Que River. Usually three to four days out of Ha Giang city.'},
+ {place:'Fiordland, New Zealand',desc:'Backpacking New Zealand\'s wild southwest, where waterfalls pour off sheer granite into the fiords. Multi-day tracks like the Milford, Routeburn and Kepler, with huts along the way.'},
+ {place:'Mongolia',desc:'Days in the saddle across open steppe, sleeping in gers with nomad families. Endless sky, wild horses and almost no fences.'},
+ {place:'Kyrgyzstan',desc:'Horse trekking in the Tian Shan: high summer pastures, yurt camps and alpine lakes like Song-Kul.'}];
+const B={page:$('book'),world:$('world'),open:$('handGo'),back:$('handBack'),list:$('bList'),detail:$('bDetail'),add:$('bAdd'),msg:$('bMsg'),file:$('bFile'),pick:$('pickBar'),pickT:$('pickText'),pickX:$('pickX'),lb:$('lightbox'),lbImg:$('lbImg'),bg:$('bBg')};
+let X={},INFOX={},PH=[],sel='t0',subs=false,mode='view',onBook=false;
+const clean=t=>t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim();
+const say=t=>{B.msg.textContent=t||''};
+function trips(){const T=(window.TRIPS_||[]).map((t,i)=>({key:'t'+i,i,title:clean(t.t),place:INFO[i].place,desc:(INFOX['t'+i]&&INFOX['t'+i].desc)||INFO[i].desc,la:t.la,lo:t.lo}));
+  const extra=Object.entries(X).map(([id,v])=>({key:'x'+id,id,title:v.title,place:v.place,desc:v.desc,la:v.la,lo:v.lo,by:v.by,at:v.at})).sort((a,b)=>a.at-b.at);return T.concat(extra)}
+const isDone=k=>!!(NT.done[k]&&NT.done[k].done);
+const box=on=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 7.5c9-1.4 19-1.1 28-.3.9 8.6.7 17.4.2 26.1-9 .9-18.2.8-27.4.2-1-8.6-1.1-17.4-.8-26Z" fill="#f6ecd2" stroke="#3b2611" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 10.5c7-.9 15-.7 22-.2" stroke="#3b2611" stroke-width=".7" opacity=".4" fill="none"/>${on?'<path d="M9.5 21c3 2.4 5.2 5.1 7 8.6C20.5 20 26.5 11.6 36 3.5" fill="none" stroke="#8b2a1d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>':''}</svg>`;
+function renderList(){const L=trips();B.list.innerHTML=L.map(t=>`<li class="${t.key===sel&&mode!=='add'?'sel':''} ${isDone(t.key)?'done':''}"><button class="bck" data-k="${nEsc(t.key)}" aria-pressed="${isDone(t.key)}" aria-label="Mark ${nEsc(t.title)} done">${box(isDone(t.key))}</button><button class="bti" data-k="${nEsc(t.key)}"><span class="bt">${nEsc(t.title)}</span><span class="bp">${nEsc(t.place||'')}</span></button></li>`).join('')}
+const okImg=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+async function renderDetail(){if(mode==='add'){B.detail.innerHTML=`<h2>A new journey</h2><p class="bsub">Anyone in the crew can add one.</p>
+   <form id="bNew" autocomplete="off"><label>Name of the trip<input id="nTitle" maxlength="80" required placeholder="e.g. Trek the Annapurna Circuit"></label>
+   <label>Where<input id="nPlace" maxlength="60" placeholder="e.g. Nepal"></label>
+   <label>A short description<textarea id="nDesc" maxlength="1200" rows="4" placeholder="What is it, and why do we want to go?"></textarea></label>
+   <div class="brow"><button type="submit" class="bbtn">Add to the book</button><button type="button" class="blink" id="bCancel">Cancel</button></div></form>`;
+   $('bCancel').onclick=()=>{mode='view';renderAll()};
+   $('bNew').onsubmit=async e=>{e.preventDefault();if(!ready())return;const v={title:$('nTitle').value.trim().slice(0,80),place:$('nPlace').value.trim().slice(0,60),desc:$('nDesc').value.trim().slice(0,1200),by:NT.me,at:Date.now()};if(!v.title)return;
+     try{const r=await NT.db.collection('xtrips').add(v);sel='x'+r.id;X[r.id]=Object.assign({},v);mode='view';renderAll();say('Added. Place its banner on the globe when you like.')}catch(err){say(err&&err.code==='not_granted'?'Ask Matan for edit access to add trips.':'That trip did not save. Try again.')}};
+   setTimeout(()=>$('nTitle').focus(),50);return}
+ const t=trips().find(x=>x.key===sel)||trips()[0];if(!t){B.detail.innerHTML='';return}sel=t.key;
+ const ph=PH.filter(p=>p.trip===t.key).sort((a,b)=>a.at-b.at);await resolveNames(ph.map(p=>p.by).concat(t.by?[t.by]:[]));
+ const nm=id=>NT.names[id]||'Someone';
+ B.detail.innerHTML=`<div class="dh"><button class="bck big" data-k="${nEsc(t.key)}" aria-pressed="${isDone(t.key)}" aria-label="Mark done">${box(isDone(t.key))}</button><div><h2>${nEsc(t.title)}</h2><p class="bsub">${nEsc(t.place||'')}${isDone(t.key)?' · <em>done!</em>':''}</p></div></div>
+  <div class="orn" aria-hidden="true">❦</div>
+  <div id="bDesc"><p dir="auto">${nEsc(t.desc||'No description yet.')}</p><button class="blink" id="bEdit">Edit description</button></div>
+  <div class="brow">${t.la!=null?`<button class="bbtn" id="bFly">Show on the globe</button>`:''}${t.key[0]==='x'?`<button class="bbtn ghost" id="bPlace">${t.la!=null?'Move its banner':'Place its banner on the globe'}</button>`:''}</div>
+  <h3>Pictures</h3><div class="pg">${ph.map(p=>okImg(p.img)?`<figure><button class="pv" data-id="${nEsc(p.id)}"><img src="${p.img}" alt="Picture added by ${nEsc(nm(p.by))}" loading="lazy"></button><figcaption>${nEsc(nm(p.by))}${p.by===NT.me?` <button class="pdel" data-id="${nEsc(p.id)}" aria-label="Delete your picture">×</button>`:''}</figcaption></figure>`:'').join('')}
+  <button class="padd" id="bPhoto"><span>+</span>Add pictures</button></div>
+  ${t.by?`<p class="bby">Added by ${nEsc(nm(t.by))}</p>`:''}`;
+ $('bEdit').onclick=()=>{$('bDesc').innerHTML=`<textarea id="bDescT" rows="5" maxlength="1200" dir="auto">${nEsc(t.desc||'')}</textarea><div class="brow"><button class="bbtn" id="bSaveD">Save</button><button class="blink" id="bCanD">Cancel</button></div>`;$('bCanD').onclick=renderDetail;
+   $('bSaveD').onclick=async()=>{if(!ready())return;const d=$('bDescT').value.trim().slice(0,1200);try{if(t.key[0]==='x'){const v=Object.assign({},X[t.id],{desc:d,by:X[t.id].by,at:X[t.id].at});await NT.db.doc('xtrips/'+t.id).set(v)}else await NT.db.doc('tripinfo/'+t.key).set({desc:d,by:NT.me,at:Date.now()});say('')}catch(err){say('That did not save. Try again.')}}};
+ if($('bFly'))$('bFly').onclick=()=>{go(false);setTimeout(()=>{if(t.i!=null){const b=document.querySelector('#scrList button[data-i="'+t.i+'"]');if(b)b.click()}else window.GLOBE&&GLOBE.flyTo(t.la,t.lo)},650)};
+ if($('bPlace'))$('bPlace').onclick=()=>startPick(t);
+ $('bPhoto').onclick=()=>{if(!ready())return;B.file.value='';B.file.click()}}
+function renderAll(){renderList();renderDetail();B.page.classList.toggle('showd',mode==='add'||B.page.classList.contains('showd'))}
+function ready(){if(!NT.db||!NT.me){say(window.FIREBASE_CONFIG?'Could not connect to the book.':'Sign in to Claude to write in the book.');return false}if(window.needName&&needName('bName',say))return false;return true}
+async function toggle(k){if(!ready())return;const on=!isDone(k);NT.done[k]={done:on,by:NT.me,at:Date.now()};if(k[0]==='t')NT.done[+k.slice(1)]=NT.done[k];renderAll();typeof renderDone==='function'&&renderDone();
+  try{await NT.db.doc('trips/'+k).set({done:on,by:NT.me,at:Date.now()})}catch(e){say('That did not save. Try again.')}}
+B.page.addEventListener('click',e=>{const c=e.target.closest('.bck');if(c){e.stopPropagation();toggle(c.dataset.k);return}
+  const ti=e.target.closest('.bti');if(ti){sel=ti.dataset.k;mode='view';B.page.classList.add('showd');renderAll();B.detail.scrollTop=0;return}
+  const pv=e.target.closest('.pv');if(pv){const p=PH.find(x=>x.id===pv.dataset.id);if(p&&okImg(p.img)){B.lbImg.src=p.img;B.lb.hidden=false}return}
+  const pd=e.target.closest('.pdel');if(pd){NT.db.doc('photos/'+pd.dataset.id).delete().catch(()=>say('Could not delete that picture.'));return}});
+B.add.onclick=()=>{mode='add';B.page.classList.add('showd');renderAll()};
+$('bListBack').onclick=()=>{B.page.classList.remove('showd')};
+B.lb.onclick=()=>{B.lb.hidden=true;B.lbImg.removeAttribute('src')};
+// pictures: shrink on the device so each fits comfortably in the shared book
+async function shrink(f){const url=URL.createObjectURL(f);try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  for(const [max,q] of [[1100,.72],[900,.66],[720,.6],[560,.55]]){const s=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',q);if(d.length<190000)return d}return null}finally{URL.revokeObjectURL(url)}}
+B.file.onchange=async()=>{const fs=[...B.file.files].slice(0,8);if(!fs.length)return;say('Adding '+fs.length+(fs.length>1?' pictures…':' picture…'));let n=0;
+  for(const f of fs){try{const d=await shrink(f);if(!d){say('One picture was too large.');continue}await NT.db.collection('photos').add({trip:sel,img:d,by:NT.me,at:Date.now()});n++}catch(e){say('A picture could not be read or saved.')}}
+  if(n)say(n===1?'Picture added.':n+' pictures added.')};
+// pan between the globe and the book
+function go(on){onBook=on;document.body.classList.toggle('onbook',on);B.page.setAttribute('aria-hidden',!on);B.world.inert=on;B.page.inert=!on;
+  if(on){if(!subs)subscribe();requestAnimationFrame(()=>{drawParchment(B.page,B.bg,'bp',false);renderAll()});setTimeout(()=>$('handBack').focus({preventScroll:true}),700)}else B.open.focus({preventScroll:true})}
+B.open.onclick=e=>{e.stopPropagation();go(true)};B.back.onclick=()=>go(false);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&onBook&&B.lb.hidden)go(false)});
+for(const ev of ['pointerdown','wheel','touchstart','keydown'])B.page.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
+B.open.addEventListener('pointerdown',e=>e.stopPropagation());
+new ResizeObserver(()=>{if(onBook)drawParchment(B.page,B.bg,'bp',false)}).observe(B.page);
+B.page.inert=true;
+// placing a new trip's banner: tap the globe
+let picking=null;function startPick(t){picking=t;go(false);B.pickT.textContent='Tap the globe where “'+t.title+'” is';B.pick.hidden=false}
+B.pickX.onclick=e=>{e.stopPropagation();picking=null;B.pick.hidden=true};
+window.addEventListener('globepick',async e=>{if(!picking)return;const t=picking;picking=null;B.pick.hidden=true;const {la,lo}=e.detail;
+  try{const v=Object.assign({},X[t.id],{la:+la.toFixed(3),lo:+lo.toFixed(3)});await NT.db.doc('xtrips/'+t.id).set(v)}catch(err){alertish('That banner did not save.')}});
+function alertish(t){B.pickT.textContent=t;B.pick.hidden=false;setTimeout(()=>B.pick.hidden=true,2500)}
+window.isPicking=()=>!!picking;
+function subscribe(){if(!NT.db){(NT.readyCbs=NT.readyCbs||[]).push(()=>subscribe());return}if(subs)return;subs=true;const db=NT.db;
+  db.collection('tripinfo').onSnapshot(sn=>{INFOX={};for(const d of sn.docs){const v=d.data()||{};INFOX[d.id]={desc:String(v.desc||'')}}if(onBook)renderAll()},()=>{});
+  db.collection('photos').onSnapshot(sn=>{PH=sn.docs.map(d=>{const v=d.data()||{};return{id:d.id,trip:String(v.trip||''),img:String(v.img||''),by:String(v.by||''),at:+v.at||0}});if(onBook)renderDetail()},()=>say('The pictures could not load right now.'))}
+// new trips get banners on the globe for everyone, so this listens from the start
+function watchX(db){db.collection('xtrips').onSnapshot(sn=>{X={};for(const d of sn.docs){const v=d.data()||{};X[d.id]={title:String(v.title||'Untitled').slice(0,80),place:String(v.place||'').slice(0,60),desc:String(v.desc||'').slice(0,1200),by:String(v.by||''),at:+v.at||0,la:typeof v.la==='number'?v.la:null,lo:typeof v.lo==='number'?v.lo:null}}
+  window.GLOBE&&GLOBE.syncPins(Object.entries(X).filter(([,v])=>v.la!=null).map(([id,v])=>({key:'x'+id,title:v.title,la:v.la,lo:v.lo})));if(onBook)renderAll()},()=>{})}
+if(NT.db)watchX(NT.db);else(NT.readyCbs=NT.readyCbs||[]).push(watchX);
+$('handGo').innerHTML=handSVG('hg')+'<span>Trip book</span>';$('handBack').innerHTML=handSVG('hb')+'<span>Back to globe</span>';
 })();
 
 </script>
