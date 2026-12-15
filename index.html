@@ -1929,6 +1929,44 @@ window.needName=(id='nName',say=setMsg)=>{let n='';try{n=localStorage.getItem('t
     db.collection('notes').onSnapshot(sn=>{clearTimeout(fail);NT.ready=true;NT.notes=sn.docs.map(d=>{const v=d.data()||{};return{id:d.id,trip:+v.trip,text:String(v.text||''),by:String(v.by||''),at:+v.at||0}});renderNotes()},err=>{NT.ready=true;setMsg('The notes could not load right now.')});
     db.collection('trips').onSnapshot(sn=>{const D={};for(const d of sn.docs){const v=d.data()||{};D[+d.id.slice(1)]={done:!!v.done,by:String(v.by||''),at:+v.at||0}}NT.done=D;renderDone()},()=>{});
   }catch(e){clearTimeout(fail);NT.ready=true;console.error(e);setMsg('The notes could not connect.');renderNotes()}})();
+// ---- crew chat: a little parchment chat in the bottom-left; new messages pop up there too ----
+(()=>{const $=id=>document.getElementById(id);
+const C={box:$('chatBox'),pill:$('chatPill'),badge:$('chatBadge'),list:$('cList'),form:$('cForm'),text:$('cText'),send:$('cSend'),msg:$('cMsg'),x:$('chatX'),bg:$('cBg'),toasts:$('toasts'),wrap:$('chat')};
+let msgs=[],seen=null,unread=0,open=false;
+const setMsg=t=>{C.msg.textContent=t||''};
+const time=ms=>{try{const d=new Date(ms),n=new Date();return d.toDateString()===n.toDateString()?d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}):d.toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return''}};
+const nm=(id,alt)=>{const n=NT.names[id];return n&&n!=='Someone'?n:(alt||n||'Someone')};
+async function render(){const last=msgs.slice(-150);await resolveNames(last.map(m=>m.by));
+  const nearBottom=C.list.scrollHeight-C.list.scrollTop-C.list.clientHeight<60;
+  C.list.innerHTML=last.length?last.map(m=>`<li class="${m.by===NT.me?'me':''}"><b>${nEsc(nm(m.by,m.name))}</b><time>${nEsc(time(m.at))}</time><span><bdi>${nEsc(m.text)}</bdi></span></li>`).join(''):`<li class="empty">${NT.db?'No messages yet. Say hi to the crew.':'Connecting to the crew…'}</li>`;
+  if(nearBottom||open)C.list.scrollTop=C.list.scrollHeight}
+function toast(m){if(open)return;const t=document.createElement('button');t.className='toast';t.innerHTML=`<b>${nEsc(nm(m.by,m.name))}</b><span><bdi>${nEsc(m.text.length>110?m.text.slice(0,108)+'…':m.text)}</bdi></span>`;
+  t.onclick=e=>{e.stopPropagation();setOpen(true)};C.toasts.appendChild(t);while(C.toasts.children.length>3)C.toasts.firstChild.remove();
+  requestAnimationFrame(()=>t.classList.add('in'));setTimeout(()=>{t.classList.remove('in');setTimeout(()=>t.remove(),450)},6500)}
+function badge(){C.badge.hidden=!unread;C.badge.textContent=unread>9?'9+':unread}
+function setOpen(o){open=o;C.box.classList.toggle('on',o);C.pill.setAttribute('aria-expanded',o);C.wrap.classList.toggle('open',o);
+  if(o){unread=0;badge();C.toasts.innerHTML='';requestAnimationFrame(()=>{drawParchment(C.box,C.bg,'cp',false);render();C.text.focus({preventScroll:true})})}else C.text.blur()}
+C.pill.onclick=e=>{e.stopPropagation();setOpen(!open)};C.x.onclick=e=>{e.stopPropagation();setOpen(false)};
+for(const ev of ['pointerdown','wheel','touchstart','keydown'])C.wrap.addEventListener(ev,e=>e.stopPropagation(),{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&open)setOpen(false)});
+new ResizeObserver(()=>{if(open)drawParchment(C.box,C.bg,'cp',false)}).observe(C.box);
+C.text.addEventListener('input',()=>{C.text.style.height='40px';C.text.style.height=Math.min(84,C.text.scrollHeight)+'px'});
+C.text.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();C.form.requestSubmit()}});
+C.form.addEventListener('submit',async e=>{e.preventDefault();const text=C.text.value.trim();if(!text)return;
+  if(!NT.db||!NT.me){setMsg(window.FIREBASE_CONFIG?'The chat could not connect.':'Sign in to Claude to chat with the crew.');return}
+  if(window.needName&&needName('cName',setMsg))return;
+  C.send.disabled=true;try{await NT.db.collection('chat').add({text,by:NT.me,at:Date.now()});C.text.value='';C.text.style.height='40px';setMsg('')}
+  catch(err){setMsg(err&&err.code==='not_granted'?'Ask Matan for edit access to chat.':'That message did not send. Try again.')}finally{C.send.disabled=false}});
+// keep the chat clear of the trail notes while a portal is open
+setInterval(()=>{const nb=window.NOTEBOX,on=nb&&nb.on;C.wrap.classList.toggle('lift',!!on);if(on)C.wrap.style.setProperty('--lift',Math.max(0,innerHeight-nb.top+6)+'px')},400);
+const hook=db=>{db.collection('chat').onSnapshot(sn=>{
+  const all=sn.docs.map(d=>{const v=d.data()||{};return{id:d.id,text:String(v.text||''),by:String(v.by||''),name:String(v.name||'').slice(0,30),at:+v.at||0}}).sort((a,b)=>a.at-b.at);
+  if(seen){const fresh=all.filter(m=>!seen.has(m.id)&&m.by!==NT.me);if(!open){unread+=fresh.length;badge();resolveNames(fresh.map(m=>m.by)).then(()=>fresh.slice(-3).forEach(toast))}}
+  seen=new Set(all.map(m=>m.id));msgs=all;render()},()=>setMsg('The chat could not load right now.'))};if(NT.db)hook(NT.db);else(NT.readyCbs=NT.readyCbs||[]).push(hook);
+C.send.innerHTML=NE.send.innerHTML.replace(/nqg/g,'cqg');
+render();
+})();
+
 </script>
 
 </body></html>
