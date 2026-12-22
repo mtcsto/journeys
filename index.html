@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Journeys"><meta name="theme-color" content="#080c16">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
-<style>html,body{margin:0;height:100%}*{box-sizing:border-box}</style>
+<style>html,body{margin:0;height:100%}*{box-sizing:border-box}[hidden]{display:none!important}</style>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>window.FIREBASE_CONFIG={"apiKey":"AIzaSyBUnL1t61akzKmi7L4SP3rT9Gwc4WW5TEo","authDomain":"journeys-e243b.firebaseapp.com","projectId":"journeys-e243b","storageBucket":"journeys-e243b.firebasestorage.app","messagingSenderId":"761263994062","appId":"1:761263994062:web:1b71146f0bcdaa7e9acc9f"};</script>
 <title>Our trips</title>
-<meta name="claude:search" content="A hand-drawn fantasy-style 3D globe with tinted, inked country borders and names, trip pins with illustrated scenes, of the real world with inked mountains, trees, rivers, sea ice, engraved cross-hatched clouds that drift and part as you zoom in and ocean names. Spin it like a planet and zoom in until it flattens into a detailed map, Google Earth style. Ready to hold pins for planned trips.">
+<meta name="claude:search" content="A hand-drawn fantasy-style 3D globe of a group's future trips, with red banner pins that open painted portal scenes through parted clouds, shared trail notes and a crew chat. A parchment trip book page lists each trip with descriptions, cost estimates, pictures, voting for the next trip and crew profiles with country flags. Looks like an old engraved world map and adventure journal.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@ html,body{height:100%;margin:0}
 body{background:radial-gradient(ellipse at 50% 45%,#121a2c 0%,#080c16 60%,#03050a 100%);color:var(--ink);font:16px/1.5 "IM Fell English",Georgia,serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #stars,#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 #sea,#fg{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-#fg{z-index:3;filter:blur(2.2px) drop-shadow(0 18px 24px rgba(0,0,0,.55))}.card,.ctl,#load{z-index:4}
+#fg{z-index:3}.card,.ctl,#load{z-index:4}
 #gl{cursor:grab}#gl.drag{cursor:grabbing}
 #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .lb{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform,opacity;transform-origin:0 0}
@@ -48,7 +48,7 @@ body{background:radial-gradient(ellipse at 50% 45%,#121a2c 0%,#080c16 60%,#03050
 #ptl{position:fixed;left:0;top:0;pointer-events:none;z-index:2}
 #ptitle{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + max(118px,13vh));transform:translateX(-50%);z-index:4;pointer-events:none;opacity:0;text-align:center;white-space:nowrap;font:400 clamp(28px,8vw,52px)/1.05 'IM Fell English',Georgia,serif;letter-spacing:.06em;color:#fff7de;
   -webkit-text-stroke:3px #2a180a;paint-order:stroke fill;
-  filter:drop-shadow(0 2px 2px rgba(20,10,2,.9)) drop-shadow(0 0 5px rgba(255,214,120,.85)) drop-shadow(0 0 12px rgba(255,190,90,.55));animation:ptglow 3.2s ease-in-out infinite}
+  filter:drop-shadow(0 2px 2px rgba(20,10,2,.9)) drop-shadow(0 0 5px rgba(255,214,120,.85)) drop-shadow(0 0 12px rgba(255,190,90,.55));animation:none}
 #ptitle small{display:block;font-size:.42em;letter-spacing:.3em;margin-bottom:.45em}
 @keyframes ptglow{50%{filter:drop-shadow(0 2px 2px rgba(20,10,2,.9)) drop-shadow(0 0 7px rgba(255,226,150,1)) drop-shadow(0 0 16px rgba(255,200,100,.7))}}
 @media(prefers-reduced-motion:reduce){#ptitle{animation:none}}
@@ -85,6 +85,7 @@ body{background:radial-gradient(ellipse at 50% 45%,#121a2c 0%,#080c16 60%,#03050
 #scrList button:hover,#scrList button:focus-visible{outline:none;color:#7c2418}
 #scrList .ic{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#ecdcb4;border:1.5px solid #6b5332}#scrList .ic svg{width:22px;height:22px}#popt .pic{display:inline-block;width:22px;height:22px;vertical-align:-4px;margin-right:6px}#popt .pic svg{width:100%;height:100%}
 #scrX{position:absolute;right:20px;top:18px;width:36px;height:36px;border:0;background:none;font:24px/1 Georgia,serif;color:#5a4426;cursor:pointer}
+#scr.anim #scrO,#scr.anim #scrC{filter:none}
 #scrRoll{position:absolute;left:0;top:0;width:100%;height:44px;transform:translateY(-30px);transition:transform .75s cubic-bezier(.45,.05,.3,1);pointer-events:none}
 #scrRoll svg{display:block;width:100%;height:100%;overflow:visible}
 #scr:not(.open) #scrO{visibility:hidden;transition:visibility 0s .8s}
@@ -96,7 +97,7 @@ body{background:radial-gradient(ellipse at 50% 45%,#121a2c 0%,#080c16 60%,#03050
 #notes{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);z-index:6;width:min(720px,calc(100vw - 16px));transform:translate(-50%,24px);opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;user-select:text;-webkit-user-select:text;touch-action:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}
 #notes.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #nBg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-#nIn{position:relative;padding:26px clamp(44px,8vw,64px) 22px;color:#2e1f10}
+#nIn{position:relative;padding:20px clamp(44px,8vw,64px) 16px;color:#2e1f10}
 #nHead{display:flex;align-items:center;gap:12px;margin:0 0 6px}
 #nHead h3{flex:1;min-width:0;margin:0;font:600 clamp(17px,4.4vw,21px)/1.1 Cinzel,Georgia,serif;letter-spacing:.06em;color:#3b2611;text-align:center}
 #nHead h3 span{display:block;font:italic 400 14px/1.2 "IM Fell English",Georgia,serif;letter-spacing:.02em;color:#6a4a26;margin-top:3px}
@@ -108,8 +109,8 @@ body{background:radial-gradient(ellipse at 50% 45%,#121a2c 0%,#080c16 60%,#03050
 #notes.min #nFold svg{transform:rotate(180deg)}
 #nBody{transition:max-height .4s ease,opacity .3s;max-height:40vh;overflow:hidden}
 #notes.min #nBody{max-height:0;opacity:0}
-#nBook{display:block;margin:0 auto 6px;background:none;border:0;padding:6px 8px;min-height:36px;font:italic 16px "IM Fell English",Georgia,serif;color:#7a2a18;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-#nList{list-style:none;margin:0;padding:2px 4px 0;max-height:min(19vh,170px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9a7a4c transparent}
+#nBook{display:block;margin:-4px auto 2px;background:none;border:0;padding:6px 8px;min-height:36px;font:italic 16px "IM Fell English",Georgia,serif;color:#7a2a18;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#nList{list-style:none;margin:0;padding:2px 4px 0;max-height:min(14vh,130px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9a7a4c transparent}
 #nList li{position:relative;padding:7px 26px 7px 0;font:17px/1.4 "IM Fell English",Georgia,serif;border-bottom:1px solid rgba(90,62,31,.22);overflow-wrap:anywhere}
 #nList li:last-child{border-bottom:0}
 #nList b{font:600 15px/1 Cinzel,Georgia,serif;letter-spacing:.03em;color:#6e1f14}
@@ -714,7 +715,7 @@ function drawRocks(g,S,tm,dx,dy){const L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
     g.strokeStyle='rgba(255,220,160,.3)';g.lineWidth=1;for(let k=-2;k<=2;k++){g.beginPath();g.moveTo(-uy*R.r*.3*k,ux*R.r*.3*k);g.lineTo(-ux*tl*(.6+.1*Math.abs(k))-uy*R.r*.4*k,-uy*tl*(.6+.1*Math.abs(k))+ux*R.r*.4*k);g.stroke()}g.restore()}
   const order=[...S.rocks].sort((a,b)=>a.r-b.r);
   for(const R of order){g.save();g.translate(R.ox,R.oy);drawRock(g,R,R.rot+R.spin*tm);g.restore()}}
-function stepSat(now){const W=innerWidth,H=innerHeight,r=Math.min(devicePixelRatio||1,2);FX.setTransform(r,0,0,r,0,0);FX.clearRect(0,0,W,H);
+function stepSat(now){const W=innerWidth,H=innerHeight,r=Math.min(devicePixelRatio||1,2);FX.setTransform(r,0,0,r,0,0);FX.clearRect(0,0,W,H);FX.filter='blur(2px)';
   const vis=Math.min(1,Math.max(0,(alt-HOME*0.62)/(HOME*0.16)));
   if(!SAT){if(!red&&vis>0.5&&now>nextSat){const side=Math.random()<.5?-1:1,y0=H*(.15+Math.random()*.7),y1=H*(.15+Math.random()*.7);
       const kind=lastKind==='sat'?'rocks':'sat';lastKind=kind;
@@ -1163,7 +1164,7 @@ function drawOpen(){const W=SO.offsetWidth,H=SH.offsetHeight;if(!W||!H)return;co
 const SCR=document.getElementById('scr'),SO=document.getElementById('scrO'),SH=document.getElementById('scrSheet'),SVG=document.getElementById('scrSvg'),RL=document.getElementById('scrRoll'),LST=document.getElementById('scrList'),BC=document.getElementById('scrC');
 const clean=t=>t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu,'').trim();
 LST.innerHTML=TRIPS.map((T,i)=>`<li data-t="${i}"><button class="ck" data-c="${i}" aria-pressed="false" aria-label="Mark ${clean(T.t).replace(/"/g,'')} done"><svg viewBox="0 0 26 26"><path d="M4.5 5.2c5.6-.9 11.6-.7 17.2-.2.6 5.4.4 10.9.1 16.3-5.6.6-11.3.5-17 .1-.6-5.4-.7-10.9-.3-16.2Z" fill="#efe2bf" stroke="#4a361f" stroke-width="1.5" stroke-linejoin="round"/><path class="tick" d="M6.5 13.5c2 1.6 3.4 3.4 4.6 5.6C13.6 13 17.4 7.6 23.5 2.5" fill="none" stroke="#8b2a1d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-i="${i}"><span class="ic">${ICO[T.sc]}</span><span>${clean(T.t)}</span></button></li>`).join('');
-function setOpen(o){SCR.classList.toggle('open',o);SO.setAttribute('aria-hidden',o?'false':'true');drawOpen();if(o)setTimeout(()=>LST.querySelector('button').focus({preventScroll:true}),400);else BC.focus({preventScroll:true})}
+function setOpen(o){SCR.classList.add('anim');clearTimeout(setOpen.t);setOpen.t=setTimeout(()=>SCR.classList.remove('anim'),850);SCR.classList.toggle('open',o);SO.setAttribute('aria-hidden',o?'false':'true');drawOpen();if(o)setTimeout(()=>LST.querySelector('button').focus({preventScroll:true}),400);else BC.focus({preventScroll:true})}
 BC.onclick=e=>{e.stopPropagation();setOpen(true)};
 document.getElementById('scrX').onclick=e=>{e.stopPropagation();setOpen(false)};
 SCR.addEventListener('pointerdown',e=>e.stopPropagation());
@@ -1212,7 +1213,7 @@ const PMETA={"nz":{"sp":[{"k":"fig","fl":[],"f":"s0","u":0.40893,"v":0.57284,"w"
 SCN.forEach(S=>{if(S.pic)S.M=PMETA[S.dir.slice(0,2)];});
 SCN.forEach(S=>{const T=TRIPS[S.ti];S.P=xyz(T.la,T.lo);S.N=xyz(T.la+4,T.lo);S.IMG={}});
 let CUR=SCN[0],IMG=CUR.IMG,ROAD=null;
-function load(S){if(S.started)return;S.started=true;for(const n of S.files){const im=new Image();im.onload=()=>{im.ok=1};im.src=S.dir+'/'+n+'.webp';S.IMG[n]=im}
+function load(S){if(S.started)return;S.started=true;for(const n of S.files){const im=new Image();im.onload=()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>{im.ok=1})};im.src=S.dir+'/'+n+'.webp';S.IMG[n]=im}
   if(S.dir==='hg')fetch('hg/road.json').then(r=>r.json()).then(j=>{ROAD=j}).catch(()=>{})}
 const ok=n=>IMG[n]&&IMG[n].ok;
 let dpr=1,raf=0,t0=performance.now(),lastT=0,mx=0,my=0,smx=0,smy=0,vis=false;
@@ -1249,6 +1250,8 @@ const CLOUDS=[1,7,13,29,41].map(engravedCloud);
 let sd=17;const rr=()=>(sd=sd*16807%2147483647)/2147483647;
 // ring of cloud clusters: piled on the trek when closed, pulled back into a ragged frame when open
 const PBANK=new Image();PBANK.src='pbank.png';
+// fetch and decode every portal's pictures quietly in the background, so opening one doesn't stutter
+setTimeout(()=>SCN.forEach((S,i)=>setTimeout(()=>load(S),i*900)),4000);
 const RING=[];for(let i=0;i<20;i++){const a=i/20*Math.PI*2+(rr()-.5)*.15;RING.push({a,rad:1.12+rr()*.12,c:.1+rr()*.25,sp:CLOUDS[i%CLOUDS.length],w:.7+rr()*.28,flip:rr()<.5,ph:rr()*6})}
 for(let i=0;i<10;i++){const a=(i+.5)/10*Math.PI*2+(rr()-.5)*.3;RING.push({a,rad:1.75+rr()*.25,c:.2+rr()*.3,sp:CLOUDS[(i+3)%CLOUDS.length],w:1.0+rr()*.35,flip:rr()<.5,ph:rr()*6})}
 for(let i=0;i<5;i++)RING.push({a:rr()*6.28,rad:0,c:.05+rr()*.18,sp:CLOUDS[(i+2)%CLOUDS.length],w:.9+rr()*.3,flip:rr()<.5,ph:rr()*6,core:1});
@@ -1262,7 +1265,7 @@ const FS=(()=>{const c=document.createElement('canvas');c.width=c.height=48;cons
 const rain=Array.from({length:200},()=>({x:Math.random()*1500,y:Math.random()*1300,z:Math.random()}));
 const flakes=Array.from({length:380},()=>({x:Math.random()*1280,y:Math.random()*1280,z:Math.random()}));
 const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
-function size(){dpr=Math.min(2,devicePixelRatio||1);pc.width=innerWidth*dpr;pc.height=innerHeight*dpr;pc.style.width=innerWidth+'px';pc.style.height=innerHeight+'px'}
+function size(){dpr=Math.min(1.5,devicePixelRatio||1);pc.width=innerWidth*dpr;pc.height=innerHeight*dpr;pc.style.width=innerWidth+'px';pc.style.height=innerHeight+'px'}
 size();addEventListener('resize',size);
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 // prayer flags strung from a cairn on the ridge, streaming in the gale (scene units)
@@ -1738,7 +1741,7 @@ const PG=(()=>{const c=document.createElement('canvas');c.width=1000;c.height=81
     float D(vec2 u){return texture2D(dp,clamp(u,.001,.999)).r;}
     vec2 P(vec2 u,float h){float z=1.+dv*(.06+h*.6);return F+(u-F)/z-off*(h-.3);}
     void main(){vec2 u=o0+v*sc;vec2 s=P(u,0.);float ph=1.,pd=0.;vec2 ps=P(u,1.);
-      for(int i=0;i<=24;i++){float h=1.-float(i)/24.;vec2 q=P(u,h);float d=D(q);if(d>=h){float a=(d-h)/max(1e-4,(d-h)-(pd-ph));s=mix(q,ps,clamp(a,0.,1.));break;}ph=h;pd=d;ps=q;}
+      for(int i=0;i<=16;i++){float h=1.-float(i)/16.;vec2 q=P(u,h);float d=D(q);if(d>=h){float a=(d-h)/max(1e-4,(d-h)-(pd-ph));s=mix(q,ps,clamp(a,0.,1.));break;}ph=h;pd=d;ps=q;}
       s=clamp(s,.002,.998);vec4 A=texture2D(an,s);
       s+=vec2(sin(s.y*160.-T*7.)*.0018+sin(s.x*60.-T*4.)*.001,sin(s.x*110.-T*8.)*.0035)*A.g;
       vec4 c=texture2D(im,s);
@@ -1820,7 +1823,7 @@ function animSprite(o,im,t,gu){const W=im.width,H=im.height;let c=ASC[o.f];if(!c
       q.drawImage(im,x0,y,x1-x0,2,12+x0+dx,12+y,x1-x0,2)}}
   return c}
 const DUST=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),gr=q.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(214,180,128,.9)');gr.addColorStop(.6,'rgba(200,165,115,.35)');gr.addColorStop(1,'rgba(190,150,100,0)');q.fillStyle=gr;q.fillRect(0,0,64,64);return c})();
-function frame(now){raf=vis?requestAnimationFrame(frame):0;const W=innerWidth,H=innerHeight;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);if(!vis)return;
+function frame(now){raf=vis?requestAnimationFrame(frame):0;if(window.BOOK_SETTLED){lastT=0;return}const W=innerWidth,H=innerHeight;g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);if(!vis)return;
   const t=(now-t0)/1000,dt=Math.min(.05,(now-(lastT||now))/1000);lastT=now;const gu=.7+.3*Math.sin(t*.8)+.25*Math.sin(t*2.3+1)+.15*Math.sin(t*5.1);
   smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
   const {o,A,x:cx,y:cy,R}=st;
@@ -1954,7 +1957,15 @@ addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tiltX=Math.max(
 addEventListener('resize',size);size();
 const red=matchMedia('(prefers-reduced-motion: reduce)').matches;if(red)spin=false;
 let lastTiles=0;
+// keeps the frame rate up: lowers the globe's render resolution when frames run slow, and while a portal covers it
+const QUAL={base:Math.min(devicePixelRatio||1,2),lvl:0,cur:0,acc:0,n:0,last:0,changed:0,
+  tick(now){if(this.last){const d=now-this.last;if(d<250){this.acc+=d;this.n++}}this.last=now;
+    if(this.n>=45){const avg=this.acc/this.n;this.acc=0;this.n=0;
+      if(avg>23&&this.lvl<3&&now-this.changed>1500){this.lvl++;this.changed=now}else if(avg<15&&this.lvl>0&&now-this.changed>5000){this.lvl--;this.changed=now}}
+    const po=(window.PO||0)>.6,f=[1,.82,.68,.55][this.lvl],pr=Math.max(1,Math.min(this.base,(po?Math.min(this.base,1.2):this.base)*f));
+    if(Math.abs(pr-this.cur)>.05){this.cur=pr;R.setPixelRatio(pr);R.setSize(innerWidth,innerHeight,false);dirty=true}}};
 function frame(now){
+  if(window.BOOK_SETTLED){frame.t=now;QUAL.last=0;requestAnimationFrame(frame);return}
   if(fly){const t=Math.min(1,(now-fly.t0)/(fly.d||900)),e=t*t*(3-2*t);alt=fly.a0+(fly.a1-fly.a0)*e+(fly.b||0)*Math.sin(Math.PI*e);if(fly.la1!=null){lat=fly.la0+(fly.la1-fly.la0)*e;lon=fly.lo0+fly.dl*e}place();if(t>=1){const cb=fly.cb;fly=null;if(cb)cb()}}
   const dt=Math.min(0.1,(now-(frame.t||now))/1000);frame.t=now;
   if(!red){CU.t.value+=dt;dirty=true}
@@ -1969,6 +1980,7 @@ function frame(now){
   if(LEV||seaDirty){drawLev(now);seaDirty=!!LEV}
   if(SAT||fgDirty||now>nextSat){stepSat(now);fgDirty=!!SAT}
   if(dirty){R.render(scene,cam);drawLabels();drawPins();PORTAL.update();if(STARS.length)drawStars();dirty=false}
+  QUAL.tick(now);
   requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 }
@@ -1997,7 +2009,7 @@ function drawParchment(B=NE.box,G=NE.bg,id='np',rollers=true){const W=B.offsetWi
     <path d="M${cx-rw*.18} ${top+8}V${bot-8}" stroke="#e8b878" stroke-width="1.2" opacity=".35"/>
     ${[top,bot].map(y=>`<ellipse cx="${cx}" cy="${y}" rx="${rw*.62}" ry="${rw*.26}" fill="url(#${id}b)" stroke="#3a2408" stroke-width="1"/><path d="M${cx-rw*.36} ${y+(y<0?-rw*.04:rw*.04)}a${rw*.36} ${rw*.12} 0 0 0 ${rw*.72} 0" fill="none" stroke="#fff3c4" stroke-width="1" opacity=".5"/><circle cx="${cx}" cy="${y+(y<0?-rw*.34:rw*.34)}" r="${rw*.28}" fill="url(#${id}b)" stroke="#3a2408" stroke-width="1"/><circle cx="${cx-rw*.08}" cy="${y+(y<0?-rw*.42:rw*.26)}" r="${rw*.08}" fill="#fff6d0" opacity=".7"/>`).join('')}`};
   G.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  G.innerHTML=`<defs>
+  const svgSrc=`<defs>
    <radialGradient id="${id}g" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#f4e6c2"/><stop offset=".55" stop-color="#ead6a6"/><stop offset=".85" stop-color="#d7b77d"/><stop offset="1" stop-color="#bf9558"/></radialGradient>
    <linearGradient id="${id}c" x1="0" x2="1"><stop offset="0" stop-color="#5a3512" stop-opacity=".55"/><stop offset=".07" stop-color="#5a3512" stop-opacity="0"/><stop offset=".93" stop-color="#5a3512" stop-opacity="0"/><stop offset="1" stop-color="#5a3512" stop-opacity=".55"/></linearGradient>
    <linearGradient id="${id}w" x1="0" x2="1"><stop offset="0" stop-color="#2c1709"/><stop offset=".25" stop-color="#7a4a22"/><stop offset=".42" stop-color="#b98149"/><stop offset=".6" stop-color="#7d4b22"/><stop offset="1" stop-color="#26130a"/></linearGradient>
@@ -2020,7 +2032,11 @@ function drawParchment(B=NE.box,G=NE.bg,id='np',rollers=true){const W=B.offsetWi
    ${fl(ix0+7,iy0+7,1,1)}${fl(ix1-7,iy0+7,-1,1)}${fl(ix0+7,iy1-7,1,-1)}${fl(ix1-7,iy1-7,-1,-1)}
   </g>
   <g filter="url(#${id}r)"><path d="${d}" fill="none" stroke="#3a2210" stroke-width="1.3" opacity=".8"/></g>
-  ${rollers?roller(rw*.55)+roller(W-rw*.55):''}`}
+  ${rollers?roller(rw*.55)+roller(W-rw*.55):''}`;
+  const key=W+'x'+H+id;if(G._key===key)return;G._key=key;
+  const url=URL.createObjectURL(new Blob([`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" overflow="visible">`+svgSrc.replace(/ overflow="visible"/,'')+'</svg>'],{type:'image/svg+xml'}));
+  const pad=40;G.setAttribute('viewBox',`${-pad} ${-pad} ${W+2*pad} ${H+2*pad}`);G.style.inset=`-${pad}px`;G.style.width=`calc(100% + ${2*pad}px)`;G.style.height=`calc(100% + ${2*pad}px)`;
+  const old=G._url;G._url=url;G.innerHTML=`<image href="${url}" x="${-pad}" y="${-pad}" width="${W+2*pad}" height="${H+2*pad}" preserveAspectRatio="none"/>`;if(old)setTimeout(()=>URL.revokeObjectURL(old),2000)}
 
 // the Done seal: an empty inked ring, or a pressed red wax seal with a tick
 function sealSVG(on){let s=3,d='';const r=()=>(s=s*16807%2147483647)/2147483647;for(let k=0;k<=22;k++){const a=k/22*Math.PI*2,q=15*(1+.07*Math.sin(k*2.3)+.05*Math.cos(k*4.7));d+=(k?'L':'M')+(20+Math.cos(a)*q).toFixed(1)+' '+(20+Math.sin(a)*q).toFixed(1)}d+='Z';
@@ -2046,7 +2062,7 @@ function setMsg(t){NE.msg.textContent=t||''}
 
 // open and close with the portal
 let nLast=-2;
-function notesShow(ti,o){const show=ti>=0&&o>.72;
+function notesShow(ti,o){window.PO=ti>=0?o:0;const show=ti>=0&&o>.72;
   if(show&&ti!==NT.ti){NT.ti=ti;NE.trip.textContent=tripLabel(ti);NE.text.value='';setMsg(NT.canWrite===false?'You can read the notes. Ask Matan for edit access to add yours.':'');renderNotes()}
   if(show!==NE.box.classList.contains('on')){NE.box.classList.toggle('on',show);NE.box.setAttribute('aria-hidden',!show);if(show)requestAnimationFrame(()=>{drawParchment();measureNB()});else{NE.text.blur();NOTEBOX.on=false}}
   const away=ti>=0&&o>.3;const SC=document.getElementById('scr');if(away!==SC.classList.contains('away')){SC.classList.toggle('away',away);if(away&&SC.classList.contains('open'))document.getElementById('scrX').click()}}
@@ -2211,8 +2227,9 @@ B.file.onchange=async()=>{const fs=[...B.file.files].slice(0,8);if(!fs.length)re
   for(const f of fs){try{const d=await shrink(f);if(!d){say('One picture was too large.');continue}await NT.db.collection('photos').add({trip:sel,img:d,by:NT.me,at:Date.now()});n++}catch(e){say('A picture could not be read or saved.')}}
   if(n)say(n===1?'Picture added.':n+' pictures added.')};
 // pan between the globe and the book
-function go(on){onBook=on;document.body.classList.toggle('onbook',on);B.page.setAttribute('aria-hidden',!on);B.world.inert=on;B.page.inert=!on;
-  if(on){if(!subs)subscribe();requestAnimationFrame(()=>{drawParchment(B.page,B.bg,'bp',false);renderAll()});setTimeout(()=>$('handBack').focus({preventScroll:true}),700)}else B.open.focus({preventScroll:true})}
+let settleT=0;function go(on){onBook=on;clearTimeout(settleT);window.BOOK_SETTLED=false;if(on)settleT=setTimeout(()=>{if(onBook)window.BOOK_SETTLED=true},820);document.body.classList.toggle('onbook',on);B.page.setAttribute('aria-hidden',!on);B.world.inert=on;B.page.inert=!on;
+  if(on){if(!subs)subscribe();requestAnimationFrame(()=>{drawParchment(B.page,B.bg,'bp',false);renderAll()});if(window.KBD)setTimeout(()=>$('handBack').focus({preventScroll:true}),700)}else if(window.KBD)B.open.focus({preventScroll:true})}
+addEventListener('keydown',e=>{if(e.key==='Tab')window.KBD=true},true);addEventListener('pointerdown',()=>{window.KBD=false},true);
 B.open.onclick=e=>{e.stopPropagation();go(true)};
 window.openBookTrip=k=>{sel=k;mode='view';B.page.classList.add('showd');if(typeof setTab==='function'&&tab!=='trips')setTab('trips');go(true)};B.back.onclick=()=>go(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&onBook&&B.lb.hidden)go(false)});
