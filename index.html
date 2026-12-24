@@ -1263,7 +1263,7 @@ function load(S){if(S.started)return;S.started=true;for(const n of S.files){cons
   // sprites packed into one sheet: cut each out once the sheet has loaded
   if(n==='sp'&&S.atlas)im.addEventListener('load',()=>{const M=PMETA[S.dir.slice(0,2)];for(const o of M.sp){if(!o.a)continue;const [x,y,w,h]=o.a,c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,x,y,w,h,0,0,w,h);c.ok=1;S.IMG[o.f]=c}})}
   if(S.dir==='hg')fetch('hg/road.json').then(r=>r.json()).then(j=>{ROAD=j}).catch(()=>{})}
-const ok=n=>IMG[n]&&IMG[n].ok;
+const ok=n=>IMG[n]&&IMG[n].ok,allOk=()=>CUR.files.every(ok); // a painting only shows once its people have loaded too
 let dpr=1,raf=0,t0=performance.now(),lastT=0,mx=0,my=0,smx=0,smy=0,vis=false;
 let st={o:0,A:0,x:0,y:0,R:0};
 // one engraved cloud puff, reused for the whole bank
@@ -1886,7 +1886,7 @@ function frame(now){raf=vis?requestAnimationFrame(frame):0;if(window.BOOK_SETTLE
   smx+=(mx-smx)*.05;smy+=(my-smy)*.05;
   const {o,A,x:cx,y:cy,R}=st;
   // the opening
-  if(o>.01&&(ok('sky')||CUR.pic&&ok('img'))){const Rh=R*1.08*ss(0,.9,o);
+  if(o>.01&&(ok('sky')||CUR.pic&&allOk())){const Rh=R*1.08*ss(0,.9,o);
     g.save();g.beginPath();g.ellipse(st.bx,st.by,Rh*1.12*1.02,Rh*.9*1.02,0,0,7);g.clip();
     const k=2*R/1180,px=Math.max(-1,Math.min(1,(cx-W/2)/(W/2)))+smx*1.4+Math.sin(t*.3)*.12,py=Math.max(-1,Math.min(1,(cy-H/2)/(H/2)))*.7+smy*1.1;
     g.translate(cx,cy);g.scale(k,k);g.translate(-640,-640);
@@ -1895,7 +1895,7 @@ function frame(now){raf=vis?requestAnimationFrame(frame):0;if(window.BOOK_SETTLE
     const lay=(im,d,vy=100)=>{if(ok(im))zin(d,()=>g.drawImage(IMG[im],-px*d*70,-py*d*50+vy,1280,1280))};
     const band=(im,d,y,sp,al,sc=1)=>{if(!ok(im))return;zin(d,()=>{const w=1280*sc,ofs=((t*sp)%w+w)%w,hh=IMG[im].height*sc;g.globalAlpha=al;for(let xx=-ofs-w-w;xx<1280+w*2;xx+=w)g.drawImage(IMG[im],xx-px*d*70,y-py*d*50,w+1,hh);g.globalAlpha=1})};
     if(CUR.pic){
-    if(PG&&ok('img')&&ok('depth')){const cv=PG.draw(CUR,px,py,DV);g.drawImage(cv,640-735,640-600,1470,1200);picLive(CUR,t,dt,gu)}
+    if(PG&&allOk()){const cv=PG.draw(CUR,px,py,DV);g.drawImage(cv,640-735,640-600,1470,1200);picLive(CUR,t,dt,gu)}
     if(CUR.wx==='snow')zin(1.1,()=>{for(const f of flakes){const sp=.35+f.z;f.x-=(300+400*gu)*sp*dt;f.y+=(90+60*f.z)*sp*dt+Math.sin(t*4+f.z*20)*.6;if(f.x<-60){f.x=1340;f.y=Math.random()*1280}if(f.y>1340){f.y=-60;f.x=Math.random()*1280}
       const r=1+f.z*3;g.globalAlpha=.2+.5*f.z;g.drawImage(FS,f.x-r*1.6,f.y-r*1.6,r*3.2,r*3.2)}g.globalAlpha=1});
     if(CUR.wx==='rain')zin(1.1,()=>{g.lineCap='round';for(const f of rain){const sp=.5+f.z;f.y+=1500*sp*dt;f.x-=260*sp*dt;if(f.y>1340){f.y=-60-Math.random()*200;f.x=Math.random()*1500}if(f.x<-80)f.x+=1500;
