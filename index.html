@@ -1012,17 +1012,21 @@ const pins=TRIPS.map((T,i)=>{const b=document.createElement('button');b.classNam
 const SHIP=(()=>{const si=TRIPS.findIndex(T=>T.ship);if(si<0)return null;
   const R=[[30,-40],[10,-25],[-15,-25],[-35,-5],[-40,20],[-35,45],[-20,65],[-5,80],[-10,100],[-38,110],[-45,140],[-50,170],[-40,200],[-20,220],[0,240],[-25,260],[-50,275],[-57.5,294],[-50,310],[-30,325],[-5,332],[15,320]].map(([a,b])=>xyz(a,b));
   const L=R.map((v,k)=>v.angleTo(R[(k+1)%R.length])),tot=L.reduce((a,b)=>a+b,0),u0=Math.random(),LOOP=7200;let el0=0,last=0;
-  const el=document.createElement('div');el.id='gship';PW.insertBefore(el,PW.firstChild);pins[si].el.classList.add('shippin');
+  pins[si].el.classList.add('shippin');
+  // drawn inside the globe, under the cloud layer, so the clouds drift over it; the banner stays on top
+  const SH=new Image();SH.src='svp/ship.webp';const cvs=document.createElement('canvas');cvs.width=156;cvs.height=121;const cx=cvs.getContext('2d'),tex=new THREE.CanvasTexture(cvs);
+  const mat=new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false,depthWrite:false}),spr=new THREE.Sprite(mat);spr.center.set(.5,.15);spr.renderOrder=2.5;spr.visible=false;scene.add(spr);let lastF=-1;
   const at=u=>{let d=((u%1)+1)%1*tot,k=0;while(d>L[k]){d-=L[k];k++}const a=R[k],b=R[(k+1)%R.length],f=d/L[k],w=Math.sin(L[k]);
     return a.clone().multiplyScalar(Math.sin((1-f)*L[k])/w).add(b.clone().multiplyScalar(Math.sin(f*L[k])/w))};
-  let flip=false,vis=false;const v=new THREE.Vector3();
+  let flip=false;const v=new THREE.Vector3();
   function step(now){if(!(window.PO>.02))el0+=Math.min(.1,Math.max(0,(now-(last||now))/1000));last=now;const u=u0+el0/LOOP,p=at(u),T=TRIPS[si];T.la=Math.asin(Math.max(-1,Math.min(1,p.y)))/D;T.lo=Math.atan2(-p.z,p.x)/D;pins[si].p=p;
     const S=window.SCN_&&SCN_.find(S=>S.ti===si);if(S){S.P=p;S.N=xyz(T.la+4,T.lo)}
-    const P=pins[si];if(!P.vis){if(vis){el.style.visibility='hidden';vis=false}return}
-    if(!vis){el.style.visibility='visible';vis=true}
+    const P=pins[si];spr.position.copy(p).multiplyScalar(1.004);if(!P.vis){spr.visible=false;return}spr.visible=true;
+    const fi=Math.floor(now/90)%16;if(fi!==lastF&&SH.complete&&SH.naturalWidth){lastF=fi;cx.clearRect(0,0,156,121);cx.drawImage(SH,fi*156,0,156,121,0,0,156,121);tex.needsUpdate=true}
     v.copy(at(u+.002)).project(cam);const ax=(v.x+1)/2*innerWidth;if(Math.abs(ax-P.x)>.3)flip=ax<P.x;
     const sc=Math.min(1.7,Math.max(.55,.85/Math.sqrt(Math.max(.05,zk())))),rk=Math.sin(now/900)*3.2+Math.sin(now/2300)*1.4;
-    el.style.opacity=P.el.style.opacity;el.style.transform=`translate(${P.x.toFixed(1)}px,${P.y.toFixed(1)}px) scale(${(flip?-sc:sc).toFixed(3)},${sc.toFixed(3)}) rotate(${(flip?-rk:rk).toFixed(2)}deg)`}
+    const wpp=2*cam.position.distanceTo(spr.position)*Math.tan(cam.fov*D/2)/innerHeight,hh=61*sc*wpp;
+    spr.scale.set((flip?-1:1)*hh*156/121,hh,1);mat.rotation=(flip?1:-1)*rk*D;mat.opacity=+P.el.style.opacity||1}
   return{step}})();
 document.getElementById('popx').onclick=e=>{e.stopPropagation();openPin=null;POP.hidden=true;pins.forEach(q=>q.el.classList.remove('on'))};
 POP.addEventListener('pointerdown',e=>e.stopPropagation());
@@ -1231,7 +1235,7 @@ const SCN=[{ti:0,dir:'evp',pic:1,files:['img','depth','anim','s0','s1','s2','s3'
  {ti:2,dir:'nzp',pic:1,files:['img','depth','anim','s0'],small:'New Zealand',big:'Fiordland Trek',wx:'breeze',fx:.52,fy:.56},
  {ti:3,dir:'mnp',pic:1,files:['img','depth','anim','s0','s1'],small:'Mongolia',big:'Horseback Riding',wx:'breeze',fx:.5,fy:.55},
  {ti:4,dir:'kgp',pic:1,files:['img','depth','anim','s0'],small:'Kyrgyzstan',big:'Horseback Riding',wx:'breeze',fx:.5,fy:.55},
- {ti:6,dir:'svp',pic:1,wv:1,files:['img','depth','anim','s0','s1'],small:'The open ocean',big:'Sail the 7 Seas',wx:'clear',fx:.4,fy:.5},
+ {ti:6,dir:'svp',pic:1,wv:1,ship:1,files:['img','depth','anim','s0','s1'],small:'The open ocean',big:'Sail the 7 Seas',wx:'clear',fx:.4,fy:.5},
  {ti:5,dir:'r6p',pic:1,files:['img','depth','anim','s0','s1'],small:'United States',big:'Great American Roadtrip',wx:'clear',fx:.55,fy:.52}];
 const PMETA={"sv":{"sp":[{"k":"fig","fl":[],"f":"s0","u":0.05,"v":0.18983,"w":0.53935,"h":0.60849,"d":0.734},{"k":"flag","fl":[],"f":"s1","u":0.07745,"v":0.21357,"w":0.14157,"h":0.14372,"d":0.734}],"poi":[[0.7191,0.5228,0.734],[0.2922,0.7865,0.734]],"s":0.000538},"r6":{"sp":[{"k":"fig","fl":[],"f":"s0","u":0.36274,"v":0.43969,"w":0.23577,"h":0.21294,"d":0.502},{"k":"fig","fl":[],"f":"s1","u":0.05,"v":0.47661,"w":0.31758,"h":0.17866,"d":0.534}],"poi":[[0.6588,0.468,0.047]],"s":0.000538},"nz":{"sp":[{"k":"fig","fl":[],"f":"s0","u":0.40893,"v":0.57284,"w":0.36175,"h":0.25201,"d":0.585}],"poi":[[0.6407,0.5532,0.22],[0.7098,0.5512,0.235]],"s":0.000553},"kg":{"sp":[{"f":"s0","u":0.39,"v":0.5034,"w":0.36947,"h":0.21272,"d":0.603}],"poi":[[0.4284,0.6961,0.635],[0.5653,0.7058,0.627],[0.7021,0.6961,0.592],[0.5179,0.72,0.71]],"s":0.000526},"mn":{"sp":[{"f":"s0","u":0.35316,"v":0.46344,"w":0.39842,"h":0.18113,"d":0.435},{"f":"s1","u":0.34579,"v":0.22622,"w":0.10053,"h":0.08831,"d":0.05}],"poi":[[0.3968,0.2707,0.204]],"s":0.000526},"hg":{"sp":[{"k":"fig","fl":[],"f":"s0","u":0.42944,"v":0.65547,"w":0.04115,"h":0.08994,"d":0.731},{"k":"fig","fl":[],"f":"s1","u":0.48262,"v":0.66787,"w":0.05128,"h":0.11785,"d":0.73},{"k":"fig","fl":[],"f":"s2","u":0.56238,"v":0.68415,"w":0.0804,"h":0.18841,"d":0.717}],"poi":[[0.4757,0.2694,0.125],[0.2826,0.94,0.91],[0.8333,0.94,0.576],[0.4282,0.6493,0.612],[0.5295,0.6493,0.576]],"s":0.000633},"ev":{"sp":[{"k":"fig","fl":[[-0.011,0.154,0.113,0.453],[0.136,0.378,0.325,0.603],[0.43,0.4,0.649,0.603]],"f":"s0","u":0.21399,"v":0.46005,"w":0.15499,"h":0.33524,"d":0.641},{"k":"fig","fl":[[0.012,0.322,0.137,0.777],[0.438,0.625,0.527,0.807]],"f":"s1","u":0.36548,"v":0.60833,"w":0.14973,"h":0.18911,"d":0.556},{"k":"fig","fl":[[0.179,0.517,0.372,0.664],[0.766,0.483,0.931,0.664]],"f":"s2","u":0.58422,"v":0.54099,"w":0.1275,"h":0.31733,"d":0.423},{"k":"flag","fl":[],"f":"s3","u":0.76495,"v":0.55532,"w":0.14739,"h":0.18481,"d":0.315}],"poi":[[0.7731,0.5689,0.247]],"s":0.000585}};
 SCN.forEach(S=>{if(S.pic)S.M=PMETA[S.dir.slice(0,2)];});
@@ -1921,8 +1925,8 @@ function frame(now){raf=vis?requestAnimationFrame(frame):0;if(window.BOOK_SETTLE
     }
   // the cloud ring: covers the spot when closed, frames the opening when parted
   if(A>.01){const e=ss(0,1,o),bx=st.bx,by=st.by,list=[];
-    for(const c of RING){if(c.core&&e>.6)continue;const al=c.core?A*(1-ss(.2,.6,o)):A*(1-ss(.15,.5,o));
-      const d=(c.c+(c.rad-c.c)*e)*R,bob=Math.sin(t*.5+c.ph)*R*.015,w=R*c.w*(.95+.1*e),h=w*.5,x=bx+Math.cos(c.a)*d*(1+.32*e)+bob,y=by+Math.sin(c.a)*d*.92+h*.12;list.push([y,x,w,h,c,al])}
+    for(const c of RING){if(c.core&&(e>.6||CUR.ship))continue;const al=c.core?A*(1-ss(.2,.6,o)):A*(1-ss(.15,.5,o));
+      const eR=CUR.ship?Math.max(e,.8):e,d=(c.c+(c.rad-c.c)*eR)*R,bob=Math.sin(t*.5+c.ph)*R*.015,w=R*c.w*(.95+.1*e),h=w*.5,x=bx+Math.cos(c.a)*d*(1+.32*e)+bob,y=by+Math.sin(c.a)*d*.92+h*.12;list.push([y,x,w,h,c,al])}
     list.sort((p,q)=>p[0]-q[0]);
     if(e>.02&&PBANK.complete&&PBANK.naturalWidth){const k=ss(0,.9,o),rx=R*1.08*k*1.12,ry=R*1.08*k*.9,D=rx*1.8;
       // the globe's own cloud style, with a gap torn in it; drifts slowly
